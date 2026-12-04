@@ -1,0 +1,580 @@
+/* Calculator Page Header */
+.calc-hero {
+    background: linear-gradient(115deg, #f4f8ff, #f7fbff 55%, #eaf4ff);
+    border-bottom: 1px solid var(--line);
+    padding: 32px 0 38px;
+}
+
+.breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 14px;
+}
+
+.breadcrumb a:hover {
+    color: var(--blue);
+}
+
+.calc-title-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 20px;
+}
+
+.badge-pill {
+    display: inline-block;
+    background: #eaf3ff;
+    color: var(--blue);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+    padding: 4px 9px;
+    border-radius: 6px;
+    margin-bottom: 8px;
+}
+
+.calc-hero h1 {
+    font: 800 clamp(26px, 3.2vw, 36px)/1.15 Manrope, sans-serif;
+    letter-spacing: -1.1px;
+    color: var(--navy);
+    margin: 0 0 8px;
+}
+
+/* Calculator Two-Column Workspace */
+.calc-workspace {
+    padding: 42px 0 20px;
+}
+
+.calc-grid {
+    display: grid;
+    grid-template-columns: 1.08fr 0.92fr;
+    gap: 26px;
+    align-items: start;
+}
+
+.calc-panel {
+    background: #fff;
+    border: 1px solid #e6edf3;
+    border-radius: 15px;
+    padding: 26px;
+    box-shadow: 0 18px 50px #102a430d;
+}
+
+.panel-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 22px;
+}
+
+.panel-head h2 {
+    font: 700 17px Manrope, sans-serif;
+    color: var(--navy);
+    margin: 0;
+}
+
+.btn-reset {
+    border: 1px solid #dfe8f0;
+    background: #fff;
+    color: var(--muted);
+    border-radius: 7px;
+    padding: 6px 12px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.btn-reset:hover {
+    color: var(--navy);
+    border-color: #c3d3e2;
+}
+
+/* Input Groups & Sliders */
+.input-group {
+    margin-bottom: 24px;
+}
+
+.input-group:last-child {
+    margin-bottom: 4px;
+}
+
+.label-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+
+.label-row label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--navy);
+}
+
+.input-box {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--pale);
+    border: 1px solid #d9e5f0;
+    border-radius: 8px;
+    padding: 7px 11px;
+    min-width: 140px;
+}
+
+.input-box.compact {
+    min-width: 84px;
+}
+
+.input-box:focus-within {
+    border-color: var(--blue);
+    background: #fff;
+}
+
+.input-box span {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--blue);
+}
+
+.input-box input {
+    width: 100%;
+    border: 0;
+    background: transparent;
+    outline: none;
+    text-align: right;
+    font: 700 14px Manrope, sans-serif;
+    color: var(--navy);
+}
+
+.tenure-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.unit-toggle {
+    display: inline-flex;
+    background: var(--pale);
+    border: 1px solid #d9e5f0;
+    border-radius: 8px;
+    padding: 2px;
+}
+
+.unit-btn {
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 6px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.unit-btn.active {
+    background: var(--navy);
+    color: #fff;
+}
+
+input[type="range"] {
+    width: 100%;
+    accent-color: var(--blue);
+    cursor: pointer;
+    margin: 4px 0;
+}
+
+.range-limits {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    color: #8a99a7;
+}
+
+/* Results Card & Donut Chart */
+.result-panel .eyebrow {
+    margin-bottom: 6px;
+}
+
+.emi-highlight {
+    font: 800 36px/1.1 Manrope, sans-serif;
+    color: var(--navy);
+    letter-spacing: -1.2px;
+}
+
+.result-note {
+    font-size: 11px;
+    color: var(--muted);
+    margin: 6px 0 22px;
+}
+
+.chart-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 28px;
+    padding: 18px;
+    background: var(--pale);
+    border-radius: 12px;
+    margin-bottom: 20px;
+}
+
+.donut {
+    width: 132px;
+    height: 132px;
+    transform: rotate(-90deg);
+}
+
+.donut circle {
+    fill: none;
+    stroke-width: 18;
+}
+
+.donut-bg {
+    stroke: #e2ecf5;
+}
+
+.donut-principal {
+    stroke: var(--blue);
+    transition: stroke-dasharray 0.25s ease;
+}
+
+.donut-interest {
+    stroke: var(--green);
+    transition: stroke-dasharray 0.25s ease, stroke-dashoffset 0.25s ease;
+}
+
+/* Result Header & Chart Switcher */
+.result-top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.chart-btn {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 6px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.chart-btn.active {
+  background: var(--navy);
+  color: #fff;
+}
+
+.chart-view[hidden] {
+  display: none;
+}
+
+/* Stacked Bar Visualization */
+.bar-chart-box {
+  width: 100%;
+  padding: 8px 0;
+}
+
+.bar-labels,
+.bar-values {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.bar-labels strong {
+  color: var(--navy);
+}
+
+.stacked-bar {
+  display: flex;
+  height: 22px;
+  width: 100%;
+  background: #e2ecf5;
+  border-radius: 8px;
+  overflow: hidden;
+  margin: 10px 0 8px;
+}
+
+.bar-seg {
+  height: 100%;
+  transition: width 0.25s ease;
+}
+
+.bar-seg.principal {
+  background: var(--blue);
+}
+
+.bar-seg.interest {
+  background: var(--green);
+}
+
+.bar-values {
+  font-weight: 700;
+  color: var(--navy);
+  font-variant-numeric: tabular-nums;
+}
+
+/* =============== ID-GEM : 03-12-01  ===============  */
+/* Line Graph Visualization */
+.line-graph-box {
+  width: 100%;
+}
+
+.line-graph {
+  width: 100%;
+  height: 105px;
+  display: block;
+  overflow: visible;
+}
+
+.graph-axis {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  color: var(--muted);
+  margin-top: 6px;
+}
+
+.graph-series-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 6px;
+}
+
+.graph-series-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+/* =============== ID-GEM : 03-12-01  ===============  */
+
+/* =============== ID-GEM : 04-12-05  ===============  */
+.graph-plot-wrap {
+  position: relative;
+}
+
+.y-axis-tag {
+  display: block;
+  font-size: 9px;
+  font-weight: 700;
+  color: var(--muted);
+  margin-bottom: 2px;
+  padding-left: 20px;
+}
+
+.graph-axis-line {
+  stroke: #718294;
+  stroke-width: 1.4;
+}
+
+.graph-grid-line {
+  stroke: #dce7f2;
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+}
+/* =============== ID-GEM : 04-12-05  ===============  */
+
+.series-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.series-dot.emi {
+  background: var(--navy);
+}
+
+.series-dot.principal {
+  background: var(--blue);
+}
+
+.series-dot.interest {
+  background: var(--green);
+}
+
+.graph-grid-line {
+  stroke: #dce7f2;
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+}
+
+.legend {
+    display: grid;
+    gap: 14px;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.dot.principal {
+    background: var(--blue);
+}
+
+.dot.interest {
+    background: var(--green);
+}
+
+.legend-item small {
+    display: block;
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.legend-item strong {
+    font: 700 14px Manrope, sans-serif;
+    color: var(--navy);
+}
+
+.breakdown-list {
+    display: grid;
+    gap: 12px;
+}
+
+.breakdown-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    color: var(--muted);
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--line);
+}
+
+.breakdown-row strong {
+    color: var(--navy);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.breakdown-row.total {
+    border-bottom: 0;
+    padding-bottom: 0;
+    font-weight: 700;
+    color: var(--navy);
+}
+
+.breakdown-row.total strong {
+    font-size: 15px;
+    color: var(--blue);
+}
+
+/* Amortization Schedule Table */
+.schedule-section {
+    padding-top: 45px;
+}
+
+.schedule-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.schedule-head .btn {
+    border: 0;
+    cursor: pointer;
+}
+
+.table-wrap {
+    max-height: 440px;
+    overflow: auto;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: #fff;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+    text-align: right;
+}
+
+th,
+td {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--line);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+th:first-child,
+td:first-child {
+    text-align: left;
+    font-weight: 700;
+    color: var(--navy);
+}
+
+thead th {
+    position: sticky;
+    top: 0;
+    background: var(--pale);
+    color: var(--navy);
+    font-weight: 700;
+    z-index: 1;
+}
+
+tbody tr:hover {
+    background: #f9fcff;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 900px) {
+    .calc-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 700px) {
+
+    .calc-title-row,
+    .schedule-head {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    /* =============== ID-GEM : 03-12-01  ===============  */
+    .result-top-row {
+        flex-direction: column;
+    }
+
+    .calc-panel {
+        padding: 20px;
+    }
+
+    .chart-wrap {
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .legend {
+        grid-template-columns: 1fr 1fr;
+        width: 100%;
+    }
+}
