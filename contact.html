@@ -1,0 +1,274 @@
+<!--  =============== ID-GEM : 04-12-16  ===============  -->
+<!doctype html>
+<html lang="en-IN">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description"
+        content="Contact FinanceCalc India for feedback, calculator suggestions, bug reports, or general inquiries.">
+    <meta name="theme-color" content="#102a43">
+    <title>Contact Us – FinanceCalc</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/calculator.css">
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container nav-wrap">
+            <a class="brand" href="index.html"><span class="brand-icon">₹</span>Finance<span>Calc</span></a>
+            <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
+            <nav id="mainNav">
+                <a href="index.html">Home</a>
+                <a href="index.html#calculators">Calculators</a>
+                <a href="index.html#about">About</a>
+                <a href="index.html#faq">FAQs</a>
+            </nav>
+            <a class="nav-cta" href="index.html#calculators">Explore tools →</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- Page Header & Breadcrumb -->
+        <section class="calc-hero">
+            <div class="container">
+                <nav class="breadcrumb" aria-label="Breadcrumb">
+                    <a href="index.html">Home</a> <span>/</span>
+                    <span>Contact</span>
+                </nav>
+                <div class="calc-title-row">
+                    <div>
+                        <span class="badge-pill">EXPLORE</span>
+                        <h1>Contact FinanceCalc</h1>
+                        <p class="sub">Have a question, found a calculation bug, or want to request a new financial
+                            tool? Send us a message.</p>
+                    </div>
+                    <a class="plain-link" href="index.html">← Back to home</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Contact Workspace -->
+        <section class="calc-workspace">
+            <div class="container calc-grid">
+
+                <!-- Left Card: Contact Form -->
+                <div class="calc-panel">
+                    <div class="panel-head">
+                        <h2>Send a message</h2>
+                        <button type="button" class="btn-reset" id="contactResetBtn">Clear</button>
+                    </div>
+
+                    <form id="contactForm" novalidate style="display:grid;gap:16px;">
+                        <!-- Full Name -->
+                        <div class="input-group" style="margin:0;">
+                            <label for="contactName"
+                                style="display:block;font:700 13px Manrope,sans-serif;color:var(--navy);margin-bottom:6px;">Your
+                                name</label>
+                            <div class="input-box" style="width:100%;justify-content:flex-start;">
+                                <input type="text" id="contactName" name="name" placeholder="e.g., Aarav Sharma"
+                                    required style="width:100%;text-align:left;font-weight:600;">
+                            </div>
+                        </div>
+
+                        <!-- Email Address -->
+                        <div class="input-group" style="margin:0;">
+                            <label for="contactEmail"
+                                style="display:block;font:700 13px Manrope,sans-serif;color:var(--navy);margin-bottom:6px;">Email
+                                address</label>
+                            <div class="input-box" style="width:100%;justify-content:flex-start;">
+                                <input type="email" id="contactEmail" name="email" placeholder="e.g., aarav@example.com"
+                                    required style="width:100%;text-align:left;font-weight:600;">
+                            </div>
+                        </div>
+
+                        <!-- Topic -->
+                        <div class="input-group" style="margin:0;">
+                            <label for="contactTopic"
+                                style="display:block;font:700 13px Manrope,sans-serif;color:var(--navy);margin-bottom:6px;">Topic</label>
+                            <div class="input-box" style="width:100%;">
+                                <select id="contactTopic" name="topic"
+                                    style="width:100%;border:0;background:transparent;outline:none;font:700 12px Manrope,sans-serif;color:var(--navy);cursor:pointer;">
+                                    <option value="General Feedback" selected>General Feedback</option>
+                                    <option value="Calculator Suggestion">Request a New Calculator</option>
+                                    <option value="Formula / Bug Report">Report a Formula or UI Issue</option>
+                                    <option value="Partnership / Media">Partnership or Media Inquiry</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Message -->
+                        <div class="input-group" style="margin:0;">
+                            <label for="contactMessage"
+                                style="display:block;font:700 13px Manrope,sans-serif;color:var(--navy);margin-bottom:6px;">Message</label>
+                            <textarea id="contactMessage" name="message" rows="5" required
+                                placeholder="Tell us which calculator you used or how we can help..."
+                                style="width:100%;padding:12px 14px;border:1px solid var(--border);border-radius:10px;background:#f8fbff;font:500 13px/1.6 Manrope,sans-serif;color:var(--navy);resize:vertical;outline:none;"></textarea>
+                        </div>
+
+                        <!-- Validation / Status Feedback -->
+                        <p id="contactStatus" role="status" aria-live="polite" hidden
+                            style="margin:0;padding:12px 14px;border-radius:10px;font:600 13px/1.5 Manrope,sans-serif;">
+                        </p>
+
+                        <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+                            <button type="submit" class="btn primary">Send Message →</button>
+                            <a id="mailtoFallback" href="mailto:support@financecalc.in?subject=FinanceCalc%20Inquiry"
+                                class="plain-link" style="font-size:13px;">Or open in email app</a>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Right Card: Support Info & Quick Help -->
+                <div class="calc-panel result-panel"
+                    style="display:flex;flex-direction:column;justify-content:space-between;gap:20px;">
+                    <div>
+                        <p class="eyebrow">GET IN TOUCH</p>
+                        <h2 style="font:700 20px Manrope,sans-serif;color:var(--navy);margin:6px 0 10px;">We value
+                            clear, accurate tools</h2>
+                        <p class="sub">FinanceCalc is built to keep Indian financial math transparent and
+                            distraction-free. Whether you spotted a rounding edge case or want a new tax or savings
+                            tool, we read every note.</p>
+
+                        <div class="breakdown-list" style="margin-top:20px;">
+                            <div class="breakdown-row">
+                                <span>General &amp; Support</span>
+                                <strong>support@financecalc.in</strong>
+                            </div>
+                            <div class="breakdown-row">
+                                <span>Typical Response Time</span>
+                                <strong>Within 1–2 business days</strong>
+                            </div>
+                            <div class="breakdown-row">
+                                <span>Region Focus</span>
+                                <strong>India (INR / ₹)</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div
+                        style="padding:14px 16px;border-radius:12px;background:#f4f8fc;border:1px solid var(--border);">
+                        <strong
+                            style="display:block;font:700 13px Manrope,sans-serif;color:var(--navy);margin-bottom:4px;">Before
+                            reaching out</strong>
+                        <p class="sub" style="margin:0;font-size:12.5px;">Please note that FinanceCalc provides
+                            educational estimates only and cannot offer personalized tax-filing or investment advice.
+                            See our <a href="disclaimer.html" style="color:var(--blue);font-weight:700;">Disclaimer</a>
+                            and <a href="index.html#faq" style="color:var(--blue);font-weight:700;">FAQs</a> for common
+                            formula details.</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-grid">
+            <div>
+                <a class="brand footer-brand" href="index.html"><span
+                        class="brand-icon">₹</span>Finance<span>Calc</span></a>
+                <p>Simple financial calculators for everyday decisions in India.</p>
+            </div>
+            <div>
+                <h4>Calculators</h4>
+                <a href="../FinanceCalc/calculator/emi.html">EMI Calculator</a>
+                <a href="../FinanceCalc/calculator/fd.html">FD Calculator</a>
+                <a href="../FinanceCalc/calculator/rd.html">RD Calculator</a>
+                <a href="../FinanceCalc/calculator/ppf.html">PPF Calculator</a>
+            </div>
+            <div>
+                <h4>Explore</h4>
+                <a href="index.html#about">About</a>
+                <a href="index.html#faq">FAQs</a>
+                <a href="contact.html">Contact</a>
+            </div>
+            <div>
+                <h4>Information</h4>
+                <a href="privacy-policy.html">Privacy policy</a>
+                <a href="../FinanceCalc/disclaimer.html">Disclaimer</a>
+            </div>
+        </div>
+        <div class="container footer-bottom">
+            <span>© <span id="currentYear"></span> FinanceCalc. All rights reserved.</span>
+            <span>Made for clearer financial calculations.</span>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const form = document.getElementById("contactForm");
+            const nameInput = document.getElementById("contactName");
+            const emailInput = document.getElementById("contactEmail");
+            const topicSelect = document.getElementById("contactTopic");
+            const messageInput = document.getElementById("contactMessage");
+            const statusEl = document.getElementById("contactStatus");
+            const resetBtn = document.getElementById("contactResetBtn");
+            const mailtoFallback = document.getElementById("mailtoFallback");
+
+            function showStatus(text, isError) {
+                statusEl.hidden = false;
+                statusEl.textContent = text;
+                statusEl.style.background = isError ? "#fff1f2" : "#ecfdf5";
+                statusEl.style.color = isError ? "#be123c" : "#047857";
+                statusEl.style.border = isError ? "1px solid #fecdd3" : "1px solid #a7f3d0";
+            }
+
+            function syncMailtoLink() {
+                const subject = encodeURIComponent(`[FinanceCalc] ${topicSelect.value}`);
+                const body = encodeURIComponent(
+                    `Name: ${nameInput.value.trim()}\nEmail: ${emailInput.value.trim()}\n\n${messageInput.value.trim()}`
+                );
+                mailtoFallback.href = `mailto:animesh.p@invenia.in?subject=${subject}&body=${body}`;
+            }
+
+            [nameInput, emailInput, topicSelect, messageInput].forEach((el) => {
+                el.addEventListener("input", syncMailtoLink);
+                el.addEventListener("change", syncMailtoLink);
+            });
+
+            form.addEventListener("submit", (e) => {
+                e.preventDefault();
+                const name = nameInput.value.trim();
+                const email = emailInput.value.trim();
+                const message = messageInput.value.trim();
+                const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+                if (!name) {
+                    showStatus("Please enter your name before sending.", true);
+                    nameInput.focus();
+                    return;
+                }
+                if (!emailValid) {
+                    showStatus("Please enter a valid email address.", true);
+                    emailInput.focus();
+                    return;
+                }
+                if (message.length < 10) {
+                    showStatus("Please write a short message (at least 10 characters).", true);
+                    messageInput.focus();
+                    return;
+                }
+
+                showStatus(
+                    `Thank you, ${name}! Your message regarding "${topicSelect.value}" has been recorded. You can also click "Or open in email app" to send it directly.`,
+                    false
+                );
+                form.reset();
+                syncMailtoLink();
+            });
+
+            resetBtn.addEventListener("click", () => {
+                form.reset();
+                statusEl.hidden = true;
+                syncMailtoLink();
+            });
+        });
+    </script>
+</body>
+
+</html>
+<!--  =============== ID-GEM : 04-12-16  ===============  -->

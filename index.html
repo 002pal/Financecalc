@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en-IN">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Free financial calculators for India: EMI, FD, RD, SIP, PPF, GST and more.">
+  <meta name="theme-color" content="#102a43">
+  <title>FinanceCalc – Free Financial Calculators</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <!-- header -->
+  <header class="header">
+    <div class="container nav-wrap">
+      <a class="brand" href="#home"><span class="brand-icon">₹</span>Finance<span>Calc</span></a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
+      <nav id="mainNav">
+        <a href="#home">Home</a><a href="#calculators">Calculators</a><a href="#about">About</a><a href="#faq">FAQs</a>
+      </nav>
+      <a class="nav-cta" href="#calculators">Explore tools →</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- hero -->
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div>
+          <p class="eyebrow">SIMPLE · FREE</p>
+          <h1>Make smarter money decisions with <em>FinanceCalc.</em></h1>
+          <p class="hero-text">Calculate loans, savings, investments and taxes with easy-to-use financial calculators.
+            Clear results, no sign-up required.</p>
+          <div class="actions"><a class="btn primary" href="#calculators">Explore calculators →</a><a class="plain-link"
+              href="#about">How it works ↗</a></div>
+          <p class="trust">✓ Free to use &nbsp; · &nbsp; ₹ Indian rupee format &nbsp; · &nbsp; Instant estimates</p>
+        </div>
+        <div class="visual">
+          <div class="float-tag tag-one">↗ Plan with clarity</div>
+          <div class="sample-card">
+            <div class="sample-top"><span>MONTHLY OVERVIEW</span><span>•••</span></div>
+            <p class="muted">Example monthly EMI</p>
+            <div class="sample-amount">₹ 18,742</div>
+            <p class="positive">● Illustrative sample only</p>
+            <div class="bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="months"><span>JAN</span><span>JUN</span><span>DEC</span></div>
+          </div>
+          <div class="float-tag tag-two">₹ Built for India</div>
+        </div>
+      </div>
+    </section>
+    <!-- features -->
+    <section class="features">
+      <div class="container feature-grid">
+        <div><b>⌗</b><span><strong>Easy calculations</strong><small>Simple inputs and clear results</small></span></div>
+        <div><b>₹</b><span><strong>Made for India</strong><small>Values in Indian rupees</small></span></div>
+        <div><b>◷</b><span><strong>Instant estimates</strong><small>Quick browser calculations</small></span></div>
+        <div><b>✓</b><span><strong>Free access</strong><small>No account needed</small></span></div>
+      </div>
+    </section>
+
+    <!-- calculators -->
+    <section class="section" id="calculators">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">TOOLS FOR EVERY MONEY GOAL</p>
+            <h2>Explore our calculators</h2>
+            <p class="sub">Choose a category and find the calculator you need.</p>
+          </div>
+          <label class="search">⌕ <input id="calculatorSearch" type="search" placeholder="Search calculators..."
+              aria-label="Search calculators"></label>
+        </div>
+        <div class="filters" aria-label="Filter calculator category">
+          <button class="filter active" data-category="all">All tools</button>
+          <button class="filter" data-category="loans">Loans</button>
+          <button class="filter" data-category="savings">Savings</button>
+          <button class="filter" data-category="investments">Investments</button>
+          <button class="filter" data-category="tax">Tax</button>
+          <button class="filter" data-category="general">General</button>
+        </div>
+        <div class="cards" id="calculatorGrid">
+          <a class="calc-card" href="calculator/emi.html" data-category="loans"
+            data-name="emi loan home personal car"><span class="symbol blue">⌂</span><small>LOANS</small>
+            <h3>EMI Calculator</h3>
+            <p>Estimate monthly loan instalments, total interest and repayment amount.</p><b>Calculate EMI →</b>
+          </a>
+          <a class="calc-card" href="calculator/fd.html" data-category="savings" data-name="fd fixed deposit"><span
+              class="symbol green">▣</span><small>SAVINGS</small>
+            <h3>FD Calculator</h3>
+            <p>Estimate fixed deposit maturity value and interest earned.</p><b>Calculate FD →</b>
+          </a>
+          <a class="calc-card" href="calculator/rd.html" data-category="savings" data-name="rd recurring deposit"><span
+              class="symbol purple">▤</span><small>SAVINGS</small>
+            <h3>RD Calculator</h3>
+            <p>Estimate how regular monthly deposits may grow over time.</p><b>Calculate RD →</b>
+          </a>
+          <a class="calc-card" href="calculator/ppf.html" data-category="savings" data-name="ppf provident fund"><span
+              class="symbol orange">◷</span><small>SAVINGS</small>
+            <h3>PPF Calculator</h3>
+            <p>Project your Public Provident Fund balance over time.</p><b>Calculate PPF →</b>
+          </a>
+          <a class="calc-card" href="calculator/sip.html" data-category="investments"
+            data-name="sip systematic investment plan"><span class="symbol teal">↗</span><small>INVESTMENTS</small>
+            <h3>SIP Calculator</h3>
+            <p>Explore an estimated future value for monthly investments.</p><b>Calculate SIP →</b>
+          </a>
+          <a class="calc-card" href="calculator/gst.html" data-category="tax" data-name="gst goods services tax"><span
+              class="symbol pink">%</span><small>TAX</small>
+            <h3>GST Calculator</h3>
+            <p>Add or remove GST and understand the tax component of a price.</p><b>Calculate GST →</b>
+          </a>
+          <a class="calc-card" href="calculator/income-tax.html" data-category="tax"
+            data-name="income tax salary"><span class="symbol blue">₹</span><small>TAX</small>
+            <h3>Income Tax Calculator</h3>
+            <p>Estimate income tax using applicable Indian tax rules.</p><b>Calculate tax →</b>
+          </a>
+          <a class="calc-card" href="calculator/compound.html" data-category="investments"
+            data-name="compound interest"><span class="symbol green">∑</span><small>INVESTMENTS</small>
+            <h3>Compound Interest</h3>
+            <p>See how interest may accumulate on principal and interest.</p><b>Calculate interest →</b>
+          </a>
+          <a class="calc-card" href="calculator/simple-intrest.html" data-category="general"
+            data-name="simple interest"><span class="symbol orange">＋</span><small>GENERAL</small>
+            <h3>Simple Interest</h3>
+            <p>Calculate interest using principal, rate and time.</p><b>Calculate interest →</b>
+          </a>
+          <a class="calc-card" href="calculator/percentage.html" data-category="general"
+            data-name="percentage percent"><span class="symbol purple">％</span><small>GENERAL</small>
+            <h3>Percentage Calculator</h3>
+            <p>Calculate percentages, proportions and percentage changes.</p><b>Calculate percentage →</b>
+          </a>
+        </div>
+        <p class="no-results" id="noResults" hidden>No calculators found. Try another search term.</p>
+        <p class="note">More calculators will be added as the website grows.</p>
+      </div>
+    </section>
+
+    <!-- about -->
+    <section class="section about" id="about">
+      <div class="container about-grid">
+        <div>
+          <p class="eyebrow">FINANCIAL CLARITY, MADE SIMPLE</p>
+          <h2>Understand the numbers before you decide.</h2>
+          <p class="sub">FinanceCalc is being built to make everyday financial calculations easier for people in India.
+            Enter a few details, review the estimate and understand how the numbers are worked out.</p>
+          <ul>
+            <li>✓ Straightforward calculator inputs</li>
+            <li>✓ Results displayed in Indian rupees</li>
+            <li>✓ Helpful explanations and formulas</li>
+            <li>✓ Works on desktop and mobile</li>
+          </ul>
+        </div>
+        <div class="toolkit">
+          <p class="eyebrow">YOUR FINANCIAL TOOLKIT</p>
+          <div class="tool-row"><b>₹</b><span><strong>Plan your borrowing</strong><small>Understand loan
+                repayments</small></span>↗</div>
+          <div class="tool-row"><b>▣</b><span><strong>Grow your savings</strong><small>Explore deposit
+                projections</small></span>↗</div>
+          <div class="tool-row"><b>⌁</b><span><strong>Review investments</strong><small>Compare possible
+                outcomes</small></span>↗</div>
+          <p class="disclaimer">Illustrative tools to support your understanding. Results depend on the inputs and
+            assumptions used.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- frequently ask question -->
+    <section class="section faq" id="faq">
+      <div class="container narrow">
+        <div class="center">
+          <p class="eyebrow">GOOD TO KNOW</p>
+          <h2>Frequently asked questions</h2>
+          <p class="sub">A few things to know before using FinanceCalc.</p>
+        </div>
+        <details>
+          <summary>Are FinanceCalc calculators free to use?</summary>
+          <p>Yes. The calculators are intended to be free to use without requiring an account.</p>
+        </details>
+        <details>
+          <summary>Are the results guaranteed?</summary>
+          <p>No. Results are estimates based on entered values and stated assumptions. Actual bank, lender, investment
+            or tax outcomes may differ.</p>
+        </details>
+        <details>
+          <summary>Does FinanceCalc provide financial advice?</summary>
+          <p>No. FinanceCalc provides calculation tools and educational information, not personalized financial,
+            investment, legal or tax advice.</p>
+        </details>
+        <details>
+          <summary>Can I use FinanceCalc on my phone?</summary>
+          <p>Yes. The website is designed to adapt to phones, tablets and desktop screens.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="cta">
+      <div class="container cta-inner">
+        <div>
+          <p class="eyebrow">START WITH A SIMPLE CALCULATION</p>
+          <h2>Your next money decision starts with a number.</h2>
+        </div><a class="btn light" href="#calculators">Find a calculator →</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- footer -->
+  <footer>
+    <div class="container footer-grid">
+      <div><a class="brand footer-brand" href="#home"><span class="brand-icon">₹</span>Finance<span>Calc</span></a>
+        <p>Simple financial calculators for everyday decisions in India.</p>
+      </div>
+      <div>
+        <h4>Calculators</h4>
+        <a href="../calculator/emi.html">EMI Calculator</a>
+        <a href="../calculator/fd.html">FD Calculator</a>
+        <a href="../calculator/rd.html">RD Calculator</a>
+        <a href="../calculator/ppf.html">PPF Calculator</a>
+      </div>
+      <div>
+        <h4>Explore</h4><a href="#about">About</a><a href="#faq">FAQs</a><a href="contact.html">Contact</a>
+      </div>
+      <div>
+        <h4>Information</h4><a href="privacy-policy.html">Privacy policy</a><a href="../FinanceCalc/disclaimer.html">Disclaimer</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© <span id="currentYear"></span> FinanceCalc. All rights reserved.</span>
+      <span>Made for clearer financial calculations.</span>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="../js/calculation.js" defer></script>
+</body>
+
+</html>
