@@ -1,0 +1,368 @@
+<!--  =============== ID-GEM : 04-12-13  ===============  -->
+<!doctype html>
+<html lang="en-IN">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description"
+        content="Free Income Tax Calculator for India (Tax Year 2026–27). Compare New and Old Tax Regime slabs, deductions, and net take-home pay.">
+    <meta name="theme-color" content="#102a43">
+    <title>Income Tax Calculator – FinanceCalc</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/calculator.css">
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container nav-wrap">
+            <a class="brand" href="../index.html"><span class="brand-icon">₹</span>Finance<span>Calc</span></a>
+            <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
+            <nav id="mainNav">
+                <a href="../index.html">Home</a>
+                <a href="../index.html#calculators">Calculators</a>
+                <a href="../index.html#about">About</a>
+                <a href="../index.html#faq">FAQs</a>
+            </nav>
+            <a class="nav-cta" href="../index.html#calculators">All tools →</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- Page Header & Breadcrumb -->
+        <section class="calc-hero">
+            <div class="container">
+                <nav class="breadcrumb" aria-label="Breadcrumb">
+                    <a href="../index.html">Home</a> <span>/</span>
+                    <a href="../index.html#calculators">Calculators</a> <span>/</span>
+                    <span>Income Tax Calculator</span>
+                </nav>
+                <div class="calc-title-row">
+                    <div>
+                        <span class="badge-pill">TAX</span>
+                        <h1>Income Tax Calculator</h1>
+                        <p class="sub">Estimate your Indian income tax liability, net take-home pay, and slab breakdown
+                            for Tax Year 2026–27.</p>
+                    </div>
+                    <a class="plain-link" href="../index.html#calculators">← Back to all calculators</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Interactive Calculator -->
+        <section class="calc-workspace">
+            <div class="container calc-grid">
+
+                <!-- Left Card: User Inputs -->
+                <div class="calc-panel">
+                    <div class="panel-head">
+                        <h2>Income & regime details</h2>
+                        <button type="button" class="btn-reset" id="resetBtn">Reset</button>
+                    </div>
+
+                    <!-- Tax Regime Selector -->
+                    <div class="input-group">
+                        <div class="label-row">
+                            <label for="taxRegime">Tax regime</label>
+                            <div class="input-box">
+                                <select id="taxRegime" aria-label="Select tax regime"
+                                    style="width:100%;border:0;background:transparent;outline:none;font:700 12px Manrope,sans-serif;color:var(--navy);cursor:pointer;">
+                                    <option value="new" selected>New Regime (Default)</option>
+                                    <option value="old">Old Regime</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Gross Annual Income (Formatted with Indian commas) -->
+                    <div class="input-group">
+                        <div class="label-row">
+                            <label for="annualIncome">Annual gross income</label>
+                            <div class="input-box">
+                                <span>₹</span>
+                                <input type="text" inputmode="numeric" id="annualIncome" value="15,00,000"
+                                    aria-label="Annual gross income in rupees">
+                            </div>
+                        </div>
+                        <input type="range" id="annualIncomeRange" min="100000" max="10000000" step="25000"
+                            value="1500000">
+                        <div class="range-limits"><span>₹1,00,000</span><span>₹1,00,00,000</span></div>
+                    </div>
+
+                    <!-- Deductions / Exemptions (Active for Old Regime; Standard Deduction shown for New) -->
+                    <div class="input-group">
+                        <div class="label-row">
+                            <label for="deductionsInput" id="deductionsLabel">Deductions (80C, 80D, HRA, etc.)</label>
+                            <div class="input-box">
+                                <span>₹</span>
+                                <input type="text" inputmode="numeric" id="deductionsInput" value="1,50,000"
+                                    aria-label="Deductions in rupees">
+                            </div>
+                        </div>
+                        <input type="range" id="deductionsRange" min="0" max="1000000" step="5000" value="150000">
+                        <div class="range-limits">
+                            <span id="deductionHint">New regime uses ₹75,000 standard deduction</span>
+                            <span>₹10,00,000</span>
+                        </div>
+                    </div>
+
+                    <!-- Age Group (Primarily affects Old Regime basic exemption) -->
+                    <div class="input-group">
+                        <div class="label-row">
+                            <label for="ageGroup">Age category</label>
+                            <div class="input-box">
+                                <select id="ageGroup" aria-label="Age category"
+                                    style="width:100%;border:0;background:transparent;outline:none;font:700 12px Manrope,sans-serif;color:var(--navy);cursor:pointer;">
+                                    <option value="below60" selected>Below 60 years</option>
+                                    <option value="senior">60 to 79 years (Senior)</option>
+                                    <option value="supersenior">80+ years (Super Senior)</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Card: Instant Results & Donut / Bar / Graph -->
+                <div class="calc-panel result-panel">
+                    <div class="result-top-row">
+                        <div>
+                            <p class="eyebrow">ESTIMATED ANNUAL TAX</p>
+                            <div class="emi-highlight" id="totalTaxValue">₹97,500</div>
+                        </div>
+                        <div class="unit-toggle chart-toggle" role="group" aria-label="Visualization style">
+                            <button type="button" class="chart-btn active" data-chart="donut">Donut</button>
+                            <button type="button" class="chart-btn" data-chart="bar">Bar</button>
+                            <button type="button" class="chart-btn" data-chart="graph">Graph</button>
+                        </div>
+                    </div>
+
+                    <p class="result-note">Monthly tax ≈ <strong id="monthlyTaxValue">₹8,125</strong> &nbsp;·&nbsp;
+                        Effective rate: <strong id="effectiveRate">6.5%</strong></p>
+
+                    <div class="chart-wrap">
+                        <!-- View 1: Donut Chart (Net Take-Home vs Total Tax) -->
+                        <div class="chart-view active" id="viewDonut">
+                            <svg class="donut" viewBox="0 0 140 140"
+                                aria-label="Net take-home vs total tax donut chart">
+                                <circle class="donut-bg" cx="70" cy="70" r="54"></circle>
+                                <circle class="donut-principal" id="principalArc" cx="70" cy="70" r="54"></circle>
+                                <circle class="donut-interest" id="interestArc" cx="70" cy="70" r="54"></circle>
+                            </svg>
+                        </div>
+
+                        <!-- View 2: Stacked Bar -->
+                        <div class="chart-view" id="viewBar" hidden>
+                            <div class="bar-chart-box">
+                                <div class="bar-labels">
+                                    <span>Net Take-Home (<strong id="barPrincipalPct">94%</strong>)</span>
+                                    <span>Total Tax (<strong id="barInterestPct">6%</strong>)</span>
+                                </div>
+                                <div class="stacked-bar">
+                                    <div class="bar-seg principal" id="barPrincipalSeg" style="width: 94%"></div>
+                                    <div class="bar-seg interest" id="barInterestSeg" style="width: 6%"></div>
+                                </div>
+                                <div class="bar-values">
+                                    <span id="barPrincipalVal">₹14,02,500</span>
+                                    <span id="barInterestVal">₹97,500</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- View 3: Slab Tax Progression Graph (X = Slab Step / Time, Y = Amount) -->
+                        <div class="chart-view" id="viewGraph" hidden>
+                            <div class="line-graph-box">
+                                <div class="graph-series-legend" aria-label="Graph line legend">
+                                    <span><i class="series-dot emi"></i>Cumulative Tax</span>
+                                    <span><i class="series-dot principal"></i>Taxable Slab Income</span>
+                                    <span><i class="series-dot interest"></i>Slab Tax</span>
+                                </div>
+                                <div class="graph-plot-wrap">
+                                    <span class="y-axis-tag">₹ (Amount)</span>
+                                    <svg class="line-graph" viewBox="0 0 260 110" preserveAspectRatio="none"
+                                        aria-label="Income tax slab progression graph with X and Y axes">
+                                        <line x1="24" y1="52" x2="256" y2="52" class="graph-grid-line"></line>
+                                        <line x1="24" y1="8" x2="24" y2="96" class="graph-axis-line"></line>
+                                        <line x1="24" y1="96" x2="256" y2="96" class="graph-axis-line"></line>
+
+                                        <polyline id="cumTaxLine" fill="none" stroke="#102a43" stroke-width="2.2"
+                                            stroke-linecap="round" stroke-linejoin="round" points=""></polyline>
+                                        <polyline id="slabIncomeLine" fill="none" stroke="#2878d0" stroke-width="2.2"
+                                            stroke-linecap="round" stroke-linejoin="round" points=""></polyline>
+                                        <polyline id="slabTaxLine" fill="none" stroke="#20a879" stroke-width="2.2"
+                                            stroke-linecap="round" stroke-linejoin="round" points=""></polyline>
+                                    </svg>
+                                </div>
+                                <div class="graph-axis">
+                                    <span>Slab 1 (Start)</span>
+                                    <span id="graphMaxLabel">Peak ₹</span>
+                                    <span id="graphEndLabel">Top Slab</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Shared Legend -->
+                        <div class="legend" id="chartLegend">
+                            <div class="legend-item">
+                                <span class="dot principal"></span>
+                                <div>
+                                    <small>Net take-home</small>
+                                    <strong id="principalPct">94%</strong>
+                                </div>
+                            </div>
+                            <div class="legend-item">
+                                <span class="dot interest"></span>
+                                <div>
+                                    <small>Total tax</small>
+                                    <strong id="interestPct">6%</strong>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="breakdown-list">
+                        <div class="breakdown-row">
+                            <span>Net taxable income</span>
+                            <strong id="summaryTaxable">₹14,25,000</strong>
+                        </div>
+                        <div class="breakdown-row">
+                            <span>Total tax (incl. 4% cess)</span>
+                            <strong id="summaryTax">₹97,500</strong>
+                        </div>
+                        <div class="breakdown-row total">
+                            <span>Net annual take-home</span>
+                            <strong id="summaryTakeHome">₹14,02,500</strong>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Slab-by-Slab Breakdown Table -->
+        <section class="section schedule-section">
+            <div class="container">
+                <div class="schedule-head">
+                    <div>
+                        <p class="eyebrow">SLAB-BY-SLAB BREAKDOWN</p>
+                        <h2>Income tax slab schedule</h2>
+                    </div>
+                    <button type="button" class="btn primary" id="downloadCsvBtn">Download CSV ↓</button>
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Tax Slab</th>
+                                <th>Rate</th>
+                                <th>Taxable in Slab</th>
+                                <th>Slab Tax</th>
+                                <th>Cumulative Tax</th>
+                            </tr>
+                        </thead>
+                        <tbody id="scheduleBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!--  =============== ID-GEM : 04-12-17  ===============  -->
+        <!-- Regime & Deductions Explanation -->
+        <section class="section" style="padding-top:0;">
+            <div class="container">
+                <div class="calc-panel" style="display:grid;gap:20px;">
+                    <div>
+                        <p class="eyebrow">REGIME &amp; DEDUCTIONS GUIDE</p>
+                        <h2 style="font:700 18px Manrope,sans-serif;color:var(--navy);margin:4px 0 6px;">New Regime vs.
+                            Old Regime &amp; how deductions work</h2>
+                        <p class="sub">Choose the regime that matches your income and eligible tax deductions for FY
+                            2026–27.</p>
+                    </div>
+
+                    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;">
+                        <div
+                            style="padding:14px 16px;border-radius:12px;background:#f8fbff;border:1px solid var(--border);">
+                            <strong
+                                style="display:block;font:700 14px Manrope,sans-serif;color:var(--navy);margin-bottom:6px;">New
+                                Tax Regime (Default)</strong>
+                            <p class="sub" style="margin:0;font-size:12.5px;">Lower slab rates up to 30% (above ₹24L), a
+                                <strong>₹75,000</strong> standard deduction for salaried income, and rebate up to
+                                <strong>₹60,000</strong> for taxable income up to <strong>₹12,00,000</strong>.
+                                Deductions like 80C, 80D, and HRA are not claimed here.</p>
+                        </div>
+
+                        <div
+                            style="padding:14px 16px;border-radius:12px;background:#f8fbff;border:1px solid var(--border);">
+                            <strong
+                                style="display:block;font:700 14px Manrope,sans-serif;color:var(--navy);margin-bottom:6px;">Old
+                                Tax Regime</strong>
+                            <p class="sub" style="margin:0;font-size:12.5px;">Higher slab rates (30% above ₹10L) with a
+                                <strong>₹50,000</strong> standard deduction and rebate up to <strong>₹12,500</strong>
+                                (taxable income up to ₹5,00,000), but lets you reduce taxable income using <strong>80C,
+                                    80D, HRA</strong>, and other eligible deductions.</p>
+                        </div>
+                    </div>
+
+                    <div class="breakdown-list" style="margin:0;">
+                        <div class="breakdown-row">
+                            <span>Section 80C</span>
+                            <strong style="font-weight:600;color:var(--muted);">PPF, ELSS, life insurance, EPF &amp;
+                                tax-saving investments</strong>
+                        </div>
+                        <div class="breakdown-row">
+                            <span>Section 80D</span>
+                            <strong style="font-weight:600;color:var(--muted);">Health insurance premiums for self,
+                                family &amp; parents</strong>
+                        </div>
+                        <div class="breakdown-row">
+                            <span>HRA &amp; Other Deductions</span>
+                            <strong style="font-weight:600;color:var(--muted);">House Rent Allowance, NPS (80CCD) &amp;
+                                eligible home loan/interest relief</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!--  =============== ID-GEM : 04-12-17  ===============  -->
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-grid">
+            <div>
+                <a class="brand footer-brand" href="../index.html"><span
+                        class="brand-icon">₹</span>Finance<span>Calc</span></a>
+                <p>Simple financial calculators for everyday decisions in India.</p>
+            </div>
+            <div>
+                <h4>Calculators</h4>
+                <a href="../calculator/emi.html">EMI Calculator</a>
+                <a href="../calculator/fd.html">FD Calculator</a>
+                <a href="../calculator/rd.html">RD Calculator</a>
+                <a href="../calculator/ppf.html">PPF Calculator</a>
+            </div>
+            <div>
+                <h4>Explore</h4>
+                <a href="../index.html#about">About</a>
+                <a href="../index.html#faq">FAQs</a>
+                <a href="../contact.html">Contact</a>
+            </div>
+            <div>
+                <h4>Information</h4>
+                <a href="../privacy-policy.html">Privacy policy</a>
+                <a href="../disclaimer.html">Disclaimer</a>
+            </div>
+        </div>
+        <div class="container footer-bottom">
+            <span>© <span id="currentYear"></span> FinanceCalc. All rights reserved.</span>
+            <span>Made for clearer financial calculations in India.</span>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/income-tax.js"></script>
+</body>
+
+</html>
+<!--  =============== ID-GEM : 04-12-13  ===============  -->

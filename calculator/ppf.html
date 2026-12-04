@@ -1,0 +1,292 @@
+<!--  =============== ID-GEM : 03-12-04  ===============  -->
+<!doctype html>
+<html lang="en-IN">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description"
+        content="Free PPF Calculator for India. Estimate Public Provident Fund maturity value, total interest earned, and year-by-year growth.">
+    <meta name="theme-color" content="#102a43">
+    <title>PPF Calculator – FinanceCalc</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/calculator.css">
+</head>
+
+<body>
+    <!-- Header (matches index.html & emi.html) -->
+    <header class="header">
+        <div class="container nav-wrap">
+            <a class="brand" href="../index.html"><span class="brand-icon">₹</span>Finance<span>Calc</span></a>
+            <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
+            <nav id="mainNav">
+                <a href="../index.html">Home</a>
+                <a href="../index.html#calculators">Calculators</a>
+                <a href="../index.html#about">About</a>
+                <a href="../index.html#faq">FAQs</a>
+            </nav>
+            <a class="nav-cta" href="../index.html#calculators">All tools →</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- Page Header & Breadcrumb -->
+        <section class="calc-hero">
+            <div class="container">
+                <nav class="breadcrumb" aria-label="Breadcrumb">
+                    <a href="../index.html">Home</a> <span>/</span>
+                    <a href="../index.html#calculators">Calculators</a> <span>/</span>
+                    <span>PPF Calculator</span>
+                </nav>
+                <div class="calc-title-row">
+                    <div>
+                        <span class="badge-pill">SAVINGS</span>
+                        <h1>PPF Calculator</h1>
+                        <p class="sub">Project your Public Provident Fund maturity amount, interest earned, and yearly
+                            compounding.</p>
+                    </div>
+                    <a class="plain-link" href="../index.html#calculators">← Back to all calculators</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Interactive Calculator -->
+        <section class="calc-workspace">
+            <div class="container calc-grid">
+
+                <!-- Left Card: User Inputs -->
+                <div class="calc-panel">
+                    <div class="panel-head">
+                        <h2>PPF investment details</h2>
+                        <button type="button" class="btn-reset" id="resetBtn">Reset</button>
+                    </div>
+
+                    <!-- Yearly Investment (Formatted with Indian commas) -->
+                    <div class="input-group">
+                        <div class="label-row">
+                            <label for="yearlyInvestment">Yearly investment</label>
+                            <div class="input-box">
+                                <span>₹</span>
+                                <input type="text" inputmode="numeric" id="yearlyInvestment" value="1,50,000"
+                                    aria-label="Yearly PPF investment in rupees">
+                            </div>
+                        </div>
+                        <input type="range" id="yearlyInvestmentRange" min="500" max="150000" step="500" value="150000">
+                        <div class="range-limits"><span>₹500</span><span>₹1,50,000</span></div>
+                    </div>
+
+                    <!-- Annual Interest Rate -->
+                    <div class="input-group">
+                        <div class="label-row">
+                            <label for="ppfRate">Interest rate (p.a.)</label>
+                            <div class="input-box">
+                                <input type="number" id="ppfRate" min="1" max="15" step="0.1" value="7.1">
+                                <span>%</span>
+                            </div>
+                        </div>
+                        <input type="range" id="ppfRateRange" min="4" max="12" step="0.1" value="7.1">
+                        <div class="range-limits"><span>4%</span><span>12%</span></div>
+                    </div>
+
+                    <!-- Investment Tenure (Years) -->
+                    <div class="input-group">
+                        <div class="label-row">
+                            <label for="ppfTenure">Time period (years)</label>
+                            <div class="input-box compact">
+                                <input type="number" id="ppfTenure" min="15" max="50" step="5" value="15">
+                                <span>Yr</span>
+                            </div>
+                        </div>
+                        <input type="range" id="ppfTenureRange" min="15" max="50" step="5" value="15">
+                        <div class="range-limits">
+                            <span>15 Yrs</span>
+                            <span>50 Yrs</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Card: Instant Results & Donut / Bar / Graph -->
+                <div class="calc-panel result-panel">
+                    <div class="result-top-row">
+                        <div>
+                            <p class="eyebrow">MATURITY VALUE</p>
+                            <div class="emi-highlight" id="maturityValue">₹40,68,209</div>
+                        </div>
+                        <div class="unit-toggle chart-toggle" role="group" aria-label="Visualization style">
+                            <button type="button" class="chart-btn active" data-chart="donut">Donut</button>
+                            <button type="button" class="chart-btn" data-chart="bar">Bar</button>
+                            <button type="button" class="chart-btn" data-chart="graph">Graph</button>
+                        </div>
+                    </div>
+
+                    <p class="result-note">Estimated corpus after <strong id="tenureSummary">15 years</strong></p>
+
+                    <div class="chart-wrap">
+                        <!-- View 1: Donut Chart -->
+                        <div class="chart-view active" id="viewDonut">
+                            <svg class="donut" viewBox="0 0 140 140"
+                                aria-label="Invested amount vs interest earned donut chart">
+                                <circle class="donut-bg" cx="70" cy="70" r="54"></circle>
+                                <circle class="donut-principal" id="principalArc" cx="70" cy="70" r="54"></circle>
+                                <circle class="donut-interest" id="interestArc" cx="70" cy="70" r="54"></circle>
+                            </svg>
+                        </div>
+
+                        <!-- View 2: Stacked Bar -->
+                        <div class="chart-view" id="viewBar" hidden>
+                            <div class="bar-chart-box">
+                                <div class="bar-labels">
+                                    <span>Invested (<strong id="barPrincipalPct">55%</strong>)</span>
+                                    <span>Interest (<strong id="barInterestPct">45%</strong>)</span>
+                                </div>
+                                <div class="stacked-bar">
+                                    <div class="bar-seg principal" id="barPrincipalSeg" style="width: 55%"></div>
+                                    <div class="bar-seg interest" id="barInterestSeg" style="width: 45%"></div>
+                                </div>
+                                <div class="bar-values">
+                                    <span id="barPrincipalVal">₹22,50,000</span>
+                                    <span id="barInterestVal">₹18,18,209</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- View 3: Combined Yearly Growth Graph -->
+                        <div class="chart-view" id="viewGraph" hidden>
+                            <div class="line-graph-box">
+                                <div class="graph-series-legend" aria-label="Graph line legend">
+                                    <span><i class="series-dot emi"></i>Closing Balance</span>
+                                    <span><i class="series-dot principal"></i>Cumulative Invested</span>
+                                    <span><i class="series-dot interest"></i>Yearly Interest</span>
+                                </div>
+                                <div class="graph-plot-wrap">
+                                    <span class="y-axis-tag">₹ (Amount)</span>
+                                    <svg class="line-graph" viewBox="0 0 260 110" preserveAspectRatio="none"
+                                        aria-label="PPF yearly balance, invested amount, and interest graph">
+                                        <!-- Mid gridline -->
+                                        <line x1="24" y1="52" x2="256" y2="52" class="graph-grid-line"></line>
+                                        <!-- Y-axis (Amount) -->
+                                        <line x1="24" y1="8" x2="24" y2="96" class="graph-axis-line"></line>
+                                        <!-- X-axis (Time) -->
+                                        <line x1="24" y1="96" x2="256" y2="96" class="graph-axis-line"></line>
+
+                                        <polyline id="balanceLine" fill="none" stroke="#102a43" stroke-width="2.2"
+                                            stroke-linecap="round" stroke-linejoin="round" points=""></polyline>
+                                        <polyline id="investedLine" fill="none" stroke="#2878d0" stroke-width="2.2"
+                                            stroke-linecap="round" stroke-linejoin="round" points=""></polyline>
+                                        <polyline id="interestLine" fill="none" stroke="#20a879" stroke-width="2.2"
+                                            stroke-linecap="round" stroke-linejoin="round" points=""></polyline>
+                                    </svg>
+                                </div>
+                                <div class="graph-axis">
+                                    <span>Year 1 (Time)</span>
+                                    <span id="graphMaxLabel">Max ₹</span>
+                                    <span id="graphEndLabel">Year 15 (Time)</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Shared Legend -->
+                        <div class="legend" id="chartLegend">
+                            <div class="legend-item">
+                                <span class="dot principal"></span>
+                                <div>
+                                    <small>Total invested</small>
+                                    <strong id="principalPct">55%</strong>
+                                </div>
+                            </div>
+                            <div class="legend-item">
+                                <span class="dot interest"></span>
+                                <div>
+                                    <small>Total interest</small>
+                                    <strong id="interestPct">45%</strong>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="breakdown-list">
+                        <div class="breakdown-row">
+                            <span>Total invested</span>
+                            <strong id="summaryInvested">₹22,50,000</strong>
+                        </div>
+                        <div class="breakdown-row">
+                            <span>Total interest earned</span>
+                            <strong id="summaryInterest">₹18,18,209</strong>
+                        </div>
+                        <div class="breakdown-row total">
+                            <span>Maturity value</span>
+                            <strong id="summaryMaturity">₹40,68,209</strong>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Yearly Growth Schedule -->
+        <section class="section schedule-section">
+            <div class="container">
+                <div class="schedule-head">
+                    <div>
+                        <p class="eyebrow">YEAR-BY-YEAR PROJECTION</p>
+                        <h2>PPF annual growth schedule</h2>
+                    </div>
+                    <button type="button" class="btn primary" id="downloadCsvBtn">Download CSV ↓</button>
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Year</th>
+                                <th>Opening Balance</th>
+                                <th>Yearly Deposit</th>
+                                <th>Interest Earned</th>
+                                <th>Closing Balance</th>
+                            </tr>
+                        </thead>
+                        <tbody id="scheduleBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer (matches index.html & emi.html) -->
+    <footer>
+        <div class="container footer-grid">
+            <div>
+                <a class="brand footer-brand" href="../index.html"><span
+                        class="brand-icon">₹</span>Finance<span>Calc</span></a>
+                <p>Simple financial calculators for everyday decisions in India.</p>
+            </div>
+            <div>
+                <h4>Calculators</h4>
+                <a href="../calculator/emi.html">EMI Calculator</a>
+                <a href="../calculator/fd.html">FD Calculator</a>
+                <a href="../calculator/rd.html">RD Calculator</a>
+                <a href="../calculator/ppf.html">PPF Calculator</a>
+            </div>
+            <div>
+                <h4>Explore</h4>
+                <a href="../index.html#about">About</a>
+                <a href="../index.html#faq">FAQs</a>
+                <a href="../contact.html">Contact</a>
+            </div>
+            <div>
+                <h4>Information</h4>
+                <a href="../privacy-policy.html">Privacy policy</a>
+                <a href="../disclaimer.html">Disclaimer</a>
+            </div>
+        </div>
+        <div class="container footer-bottom">
+            <span>© <span id="currentYear"></span> FinanceCalc. All rights reserved.</span>
+            <span>Made for clearer financial calculations in India.</span>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/ppf.js"></script>
+</body>
+
+</html>

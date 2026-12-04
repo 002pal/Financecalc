@@ -1,0 +1,307 @@
+<!--  =============== ID-GEM : 04-12-14  ===============  -->
+<!doctype html>
+<html lang="en-IN">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description"
+        content="Free GST Calculator for India. Add or remove GST, view CGST/SGST or IGST breakdown, and export tax calculations.">
+    <meta name="theme-color" content="#102a43">
+    <title>GST Calculator – FinanceCalc</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/calculator.css">
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container nav-wrap">
+            <a class="brand" href="../index.html"><span class="brand-icon">₹</span>Finance<span>Calc</span></a>
+            <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
+            <nav id="mainNav">
+                <a href="../index.html">Home</a>
+                <a href="../index.html#calculators">Calculators</a>
+                <a href="../index.html#about">About</a>
+                <a href="../index.html#faq">FAQs</a>
+            </nav>
+            <a class="nav-cta" href="../index.html#calculators">All tools →</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- Page Header & Breadcrumb -->
+        <section class="calc-hero">
+            <div class="container">
+                <nav class="breadcrumb" aria-label="Breadcrumb">
+                    <a href="../index.html">Home</a> <span>/</span>
+                    <a href="../index.html#calculators">Calculators</a> <span>/</span>
+                    <span>GST Calculator</span>
+                </nav>
+                <div class="calc-title-row">
+                    <div>
+                        <span class="badge-pill">TAX</span>
+                        <h1>GST Calculator</h1>
+                        <p class="sub">Add or remove GST on any amount, check CGST/SGST or IGST split, and compare
+                            slabs.</p>
+                    </div>
+                    <a class="plain-link" href="../index.html#calculators">← Back to all calculators</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Interactive Calculator -->
+        <section class="calc-workspace">
+            <div class="container calc-grid">
+
+                <!-- Left Card: User Inputs -->
+                <div class="calc-panel">
+                    <div class="panel-head">
+                        <h2>GST details</h2>
+                        <button type="button" class="btn-reset" id="resetBtn">Reset</button>
+                    </div>
+
+                    <!-- Tax Type (GST Exclusive vs Inclusive) -->
+                    <div class="input-group">
+                        <div class="label-row">
+                            <label>GST calculation mode</label>
+                            <div class="unit-toggle" role="group" aria-label="GST mode">
+                                <button type="button" class="unit-btn gst-mode-btn active" data-mode="exclusive">GST
+                                    Exclusive (+)</button>
+                                <button type="button" class="unit-btn gst-mode-btn" data-mode="inclusive">GST Inclusive
+                                    (−)</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Base / Gross Amount (Formatted with Indian commas) -->
+                    <div class="input-group">
+                        <div class="label-row">
+                            <label for="gstAmount" id="amountLabel">Net / Base amount</label>
+                            <div class="input-box">
+                                <span>₹</span>
+                                <input type="text" inputmode="numeric" id="gstAmount" value="10,000"
+                                    aria-label="Amount in rupees">
+                            </div>
+                        </div>
+                        <input type="range" id="gstAmountRange" min="100" max="5000000" step="500" value="10000">
+                        <div class="range-limits"><span>₹100</span><span>₹50,00,000</span></div>
+                    </div>
+
+                    <!-- GST Slab Quick Buttons + Rate Input -->
+                    <div class="input-group">
+                        <div class="label-row">
+                            <label for="gstRate">GST rate (%)</label>
+                            <div class="input-box compact">
+                                <input type="number" id="gstRate" min="0" max="100" step="0.25" value="18">
+                                <span>%</span>
+                            </div>
+                        </div>
+                        <div class="unit-toggle" role="group" aria-label="Common GST slabs"
+                            style="flex-wrap:wrap;gap:4px;margin-top:4px;">
+                            <button type="button" class="unit-btn slab-btn" data-rate="0">0%</button>
+                            <button type="button" class="unit-btn slab-btn" data-rate="3">3%</button>
+                            <button type="button" class="unit-btn slab-btn" data-rate="5">5%</button>
+                            <button type="button" class="unit-btn slab-btn active" data-rate="18">18%</button>
+                            <button type="button" class="unit-btn slab-btn" data-rate="40">40%</button>
+                        </div>
+                    </div>
+
+                    <!-- Supply Type (Intrastate CGST+SGST vs Interstate IGST) -->
+                    <div class="input-group">
+                        <div class="label-row">
+                            <label for="supplyType">Supply type</label>
+                            <div class="input-box">
+                                <select id="supplyType" aria-label="Supply type"
+                                    style="width:100%;border:0;background:transparent;outline:none;font:700 12px Manrope,sans-serif;color:var(--navy);cursor:pointer;">
+                                    <option value="intrastate" selected>Intrastate (CGST + SGST)</option>
+                                    <option value="interstate">Interstate (IGST)</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Card: Instant Results & Donut / Bar / Graph -->
+                <div class="calc-panel result-panel">
+                    <div class="result-top-row">
+                        <div>
+                            <p class="eyebrow" id="totalEyebrow">TOTAL AMOUNT (INCL. GST)</p>
+                            <div class="emi-highlight" id="totalAmountValue">₹11,800</div>
+                        </div>
+                        <div class="unit-toggle chart-toggle" role="group" aria-label="Visualization style">
+                            <button type="button" class="chart-btn active" data-chart="donut">Donut</button>
+                            <button type="button" class="chart-btn" data-chart="bar">Bar</button>
+                            <button type="button" class="chart-btn" data-chart="graph">Graph</button>
+                        </div>
+                    </div>
+
+                    <p class="result-note">GST at <strong id="rateSummary">18%</strong> (<span id="splitSummary">CGST 9%
+                            + SGST 9%</span>)</p>
+
+                    <div class="chart-wrap">
+                        <!-- View 1: Donut Chart -->
+                        <div class="chart-view active" id="viewDonut">
+                            <svg class="donut" viewBox="0 0 140 140" aria-label="Net amount vs GST amount donut chart">
+                                <circle class="donut-bg" cx="70" cy="70" r="54"></circle>
+                                <circle class="donut-principal" id="principalArc" cx="70" cy="70" r="54"></circle>
+                                <circle class="donut-interest" id="interestArc" cx="70" cy="70" r="54"></circle>
+                            </svg>
+                        </div>
+
+                        <!-- View 2: Stacked Bar -->
+                        <div class="chart-view" id="viewBar" hidden>
+                            <div class="bar-chart-box">
+                                <div class="bar-labels">
+                                    <span>Net Amount (<strong id="barPrincipalPct">85%</strong>)</span>
+                                    <span>GST (<strong id="barInterestPct">15%</strong>)</span>
+                                </div>
+                                <div class="stacked-bar">
+                                    <div class="bar-seg principal" id="barPrincipalSeg" style="width: 85%"></div>
+                                    <div class="bar-seg interest" id="barInterestSeg" style="width: 15%"></div>
+                                </div>
+                                <div class="bar-values">
+                                    <span id="barPrincipalVal">₹10,000</span>
+                                    <span id="barInterestVal">₹1,800</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- View 3: Slab Comparison Graph (X = Slab / Step, Y = Amount) -->
+                        <div class="chart-view" id="viewGraph" hidden>
+                            <div class="line-graph-box">
+                                <div class="graph-series-legend" aria-label="Graph line legend">
+                                    <span><i class="series-dot emi"></i>Total Amount</span>
+                                    <span><i class="series-dot principal"></i>Net Amount</span>
+                                    <span><i class="series-dot interest"></i>GST Tax</span>
+                                </div>
+                                <div class="graph-plot-wrap">
+                                    <span class="y-axis-tag">₹ (Amount)</span>
+                                    <svg class="line-graph" viewBox="0 0 260 110" preserveAspectRatio="none"
+                                        aria-label="GST slab comparison graph with X and Y axes">
+                                        <line x1="24" y1="52" x2="256" y2="52" class="graph-grid-line"></line>
+                                        <line x1="24" y1="8" x2="24" y2="96" class="graph-axis-line"></line>
+                                        <line x1="24" y1="96" x2="256" y2="96" class="graph-axis-line"></line>
+
+                                        <polyline id="totalLine" fill="none" stroke="#102a43" stroke-width="2.2"
+                                            stroke-linecap="round" stroke-linejoin="round" points=""></polyline>
+                                        <polyline id="netLine" fill="none" stroke="#2878d0" stroke-width="2.2"
+                                            stroke-linecap="round" stroke-linejoin="round" points=""></polyline>
+                                        <polyline id="taxLine" fill="none" stroke="#20a879" stroke-width="2.2"
+                                            stroke-linecap="round" stroke-linejoin="round" points=""></polyline>
+                                    </svg>
+                                </div>
+                                <div class="graph-axis">
+                                    <span>0% Slab</span>
+                                    <span id="graphMaxLabel">Peak ₹</span>
+                                    <span>40% Slab</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Shared Legend -->
+                        <div class="legend" id="chartLegend">
+                            <div class="legend-item">
+                                <span class="dot principal"></span>
+                                <div>
+                                    <small>Net amount</small>
+                                    <strong id="principalPct">85%</strong>
+                                </div>
+                            </div>
+                            <div class="legend-item">
+                                <span class="dot interest"></span>
+                                <div>
+                                    <small>Total GST</small>
+                                    <strong id="interestPct">15%</strong>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="breakdown-list">
+                        <div class="breakdown-row">
+                            <span>Net / Base amount</span>
+                            <strong id="summaryNet">₹10,000</strong>
+                        </div>
+                        <div class="breakdown-row">
+                            <span id="taxBreakdownLabel">CGST (9%) + SGST (9%)</span>
+                            <strong id="summaryGst">₹1,800</strong>
+                        </div>
+                        <div class="breakdown-row total">
+                            <span>Gross total amount</span>
+                            <strong id="summaryGross">₹11,800</strong>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Slab Comparison Schedule -->
+        <section class="section schedule-section">
+            <div class="container">
+                <div class="schedule-head">
+                    <div>
+                        <p class="eyebrow">GST SLAB COMPARISON</p>
+                        <h2>Tax breakdown across slabs</h2>
+                    </div>
+                    <button type="button" class="btn primary" id="downloadCsvBtn">Download CSV ↓</button>
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>GST Rate</th>
+                                <th>Net Amount</th>
+                                <th>CGST / SGST or IGST</th>
+                                <th>Total GST</th>
+                                <th>Gross Amount</th>
+                            </tr>
+                        </thead>
+                        <tbody id="scheduleBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-grid">
+            <div>
+                <a class="brand footer-brand" href="../index.html"><span
+                        class="brand-icon">₹</span>Finance<span>Calc</span></a>
+                <p>Simple financial calculators for everyday decisions in India.</p>
+            </div>
+            <div>
+                <h4>Calculators</h4>
+                <a href="../calculator/emi.html">EMI Calculator</a>
+                <a href="../calculator/fd.html">FD Calculator</a>
+                <a href="../calculator/rd.html">RD Calculator</a>
+                <a href="../calculator/ppf.html">PPF Calculator</a>
+            </div>
+            <div>
+                <h4>Explore</h4>
+                <a href="../index.html#about">About</a>
+                <a href="../index.html#faq">FAQs</a>
+                <a href="../contact.html">Contact</a>
+            </div>
+            <div>
+                <h4>Information</h4>
+                <a href="../privacy-policy.html">Privacy policy</a>
+                <a href="../disclaimer.html">Disclaimer</a>
+            </div>
+        </div>
+        <div class="container footer-bottom">
+            <span>© <span id="currentYear"></span> FinanceCalc. All rights reserved.</span>
+            <span>Made for clearer financial calculations in India.</span>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/gst.js"></script>
+</body>
+
+</html>
+<!--  =============== ID-GEM : 04-12-14  ===============  -->

@@ -1,0 +1,346 @@
+<!--  =============== ID-GEM : 04-12-11  ===============  -->
+<!doctype html>
+<html lang="en-IN">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description"
+        content="Free Percentage Calculator for India. Calculate percentage of a value, percentage share, and percentage increase or decrease.">
+    <meta name="theme-color" content="#102a43">
+    <title>Percentage Calculator – FinanceCalc</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/calculator.css">
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container nav-wrap">
+            <a class="brand" href="../index.html"><span class="brand-icon">₹</span>Finance<span>Calc</span></a>
+            <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
+            <nav id="mainNav">
+                <a href="../index.html">Home</a>
+                <a href="../index.html#calculators">Calculators</a>
+                <a href="../index.html#about">About</a>
+                <a href="../index.html#faq">FAQs</a>
+            </nav>
+            <a class="nav-cta" href="../index.html#calculators">All tools →</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- Page Header & Breadcrumb -->
+        <section class="calc-hero">
+            <div class="container">
+                <nav class="breadcrumb" aria-label="Breadcrumb">
+                    <a href="../index.html">Home</a> <span>/</span>
+                    <a href="../index.html#calculators">Calculators</a> <span>/</span>
+                    <span>Percentage Calculator</span>
+                </nav>
+                <div class="calc-title-row">
+                    <div>
+                        <span class="badge-pill">GENERAL</span>
+                        <h1>Percentage Calculator</h1>
+                        <p class="sub">Quickly find a percentage of a number, share ratio, or percentage increase and
+                            decrease.</p>
+                    </div>
+                    <a class="plain-link" href="../index.html#calculators">← Back to all calculators</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Interactive Calculator -->
+        <section class="calc-workspace">
+            <div class="container calc-grid">
+
+                <!-- Left Card: User Inputs -->
+                <div class="calc-panel">
+                    <div class="panel-head">
+                        <h2>Calculation inputs</h2>
+                        <button type="button" class="btn-reset" id="resetBtn">Reset</button>
+                    </div>
+
+                    <!-- Calculation Mode -->
+                    <div class="input-group">
+                        <div class="label-row">
+                            <label for="calcMode">Calculation type</label>
+                            <div class="input-box">
+                                <select id="calcMode" aria-label="Percentage calculation mode"
+                                    style="width:100%;border:0;background:transparent;outline:none;font:700 12px Manrope,sans-serif;color:var(--navy);cursor:pointer;">
+                                    <option value="pctOf" selected>X% of Value (Amount)</option>
+                                    <option value="whatPct">X is what % of Y</option>
+                                    <option value="pctChange">Percentage Change (From X to Y)</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Input 1 -->
+                    <div class="input-group">
+                        <div class="label-row">
+                            <label for="inputOne" id="labelOne">Percentage (%)</label>
+                            <div class="input-box">
+                                <span id="prefixOne" hidden>₹</span>
+                                <input type="text" inputmode="decimal" id="inputOne" value="18"
+                                    aria-label="First percentage input">
+                                <span id="suffixOne">%</span>
+                            </div>
+                        </div>
+                        <input type="range" id="rangeOne" min="0" max="100" step="0.5" value="18">
+                        <div class="range-limits">
+                            <span id="minOne">0%</span>
+                            <span id="maxOne">100%</span>
+                        </div>
+                    </div>
+
+                    <!-- Input 2 -->
+                    <div class="input-group">
+                        <div class="label-row">
+                            <label for="inputTwo" id="labelTwo">Base amount (₹)</label>
+                            <div class="input-box">
+                                <span id="prefixTwo">₹</span>
+                                <input type="text" inputmode="numeric" id="inputTwo" value="25,000"
+                                    aria-label="Second percentage input">
+                                <span id="suffixTwo" hidden>%</span>
+                            </div>
+                        </div>
+                        <input type="range" id="rangeTwo" min="100" max="1000000" step="500" value="25000">
+                        <div class="range-limits">
+                            <span id="minTwo">₹100</span>
+                            <span id="maxTwo">₹10,00,000</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Card: Instant Results & Donut / Bar / Graph -->
+                <div class="calc-panel result-panel">
+                    <div class="result-top-row">
+                        <div>
+                            <p class="eyebrow" id="resultEyebrow">CALCULATED PERCENTAGE VALUE</p>
+                            <div class="emi-highlight" id="primaryResult">₹4,500</div>
+                        </div>
+                        <div class="unit-toggle chart-toggle" role="group" aria-label="Visualization style">
+                            <button type="button" class="chart-btn active" data-chart="donut">Donut</button>
+                            <button type="button" class="chart-btn" data-chart="bar">Bar</button>
+                            <button type="button" class="chart-btn" data-chart="graph">Graph</button>
+                        </div>
+                    </div>
+
+                    <p class="result-note" id="resultNote">18% of <strong>₹25,000</strong></p>
+
+                    <div class="chart-wrap">
+                        <!-- View 1: Donut Chart -->
+                        <div class="chart-view active" id="viewDonut">
+                            <svg class="donut" viewBox="0 0 140 140" aria-label="Percentage breakdown donut chart">
+                                <circle class="donut-bg" cx="70" cy="70" r="54"></circle>
+                                <circle class="donut-principal" id="principalArc" cx="70" cy="70" r="54"></circle>
+                                <circle class="donut-interest" id="interestArc" cx="70" cy="70" r="54"></circle>
+                            </svg>
+                        </div>
+
+                        <!-- View 2: Stacked Bar -->
+                        <div class="chart-view" id="viewBar" hidden>
+                            <div class="bar-chart-box">
+                                <div class="bar-labels">
+                                    <span><span id="barLeftLabel">Part A</span> (<strong
+                                            id="barPrincipalPct">18%</strong>)</span>
+                                    <span><span id="barRightLabel">Part B</span> (<strong
+                                            id="barInterestPct">82%</strong>)</span>
+                                </div>
+                                <div class="stacked-bar">
+                                    <div class="bar-seg principal" id="barPrincipalSeg" style="width: 18%"></div>
+                                    <div class="bar-seg interest" id="barInterestSeg" style="width: 82%"></div>
+                                </div>
+                                <div class="bar-values">
+                                    <span id="barPrincipalVal">₹4,500</span>
+                                    <span id="barInterestVal">₹20,500</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- View 3: Comparison Graph (X = Step/Comparison, Y = Amount) -->
+                        <div class="chart-view" id="viewGraph" hidden>
+                            <div class="line-graph-box">
+                                <div class="graph-series-legend" aria-label="Graph line legend">
+                                    <span><i class="series-dot emi"></i>Reference / Total</span>
+                                    <span><i class="series-dot principal"></i>Calculated Value</span>
+                                    <span><i class="series-dot interest"></i>Remaining / Diff</span>
+                                </div>
+                                <div class="graph-plot-wrap">
+                                    <span class="y-axis-tag">₹ (Amount)</span>
+                                    <svg class="line-graph" viewBox="0 0 260 110" preserveAspectRatio="none"
+                                        aria-label="Percentage comparison graph with X and Y axes">
+                                        <line x1="24" y1="52" x2="256" y2="52" class="graph-grid-line"></line>
+                                        <line x1="24" y1="8" x2="24" y2="96" class="graph-axis-line"></line>
+                                        <line x1="24" y1="96" x2="256" y2="96" class="graph-axis-line"></line>
+
+                                        <polyline id="refLine" fill="none" stroke="#102a43" stroke-width="2.2"
+                                            stroke-linecap="round" stroke-linejoin="round" points=""></polyline>
+                                        <polyline id="calcLine" fill="none" stroke="#2878d0" stroke-width="2.2"
+                                            stroke-linecap="round" stroke-linejoin="round" points=""></polyline>
+                                        <polyline id="remLine" fill="none" stroke="#20a879" stroke-width="2.2"
+                                            stroke-linecap="round" stroke-linejoin="round" points=""></polyline>
+                                    </svg>
+                                </div>
+                                <div class="graph-axis">
+                                    <span>Start (Time)</span>
+                                    <span id="graphMaxLabel">Peak ₹</span>
+                                    <span>End (Time)</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Shared Legend -->
+                        <div class="legend" id="chartLegend">
+                            <div class="legend-item">
+                                <span class="dot principal"></span>
+                                <div>
+                                    <small id="legendLeftTitle">Percentage share</small>
+                                    <strong id="principalPct">18%</strong>
+                                </div>
+                            </div>
+                            <div class="legend-item">
+                                <span class="dot interest"></span>
+                                <div>
+                                    <small id="legendRightTitle">Remaining share</small>
+                                    <strong id="interestPct">82%</strong>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="breakdown-list">
+                        <div class="breakdown-row">
+                            <span id="rowOneLabel">Percentage value</span>
+                            <strong id="summaryRowOne">₹4,500</strong>
+                        </div>
+                        <div class="breakdown-row">
+                            <span id="rowTwoLabel">After subtracting (%)</span>
+                            <strong id="summaryRowTwo">₹20,500</strong>
+                        </div>
+                        <div class="breakdown-row total">
+                            <span id="rowThreeLabel">After adding (%)</span>
+                            <strong id="summaryRowThree">₹29,500</strong>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Quick Reference Table -->
+        <section class="section schedule-section">
+            <div class="container">
+                <div class="schedule-head">
+                    <div>
+                        <p class="eyebrow">PERCENTAGE BREAKDOWN</p>
+                        <h2>Reference & step values</h2>
+                    </div>
+                    <button type="button" class="btn primary" id="downloadCsvBtn">Download CSV ↓</button>
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Item</th>
+                                <th>Description</th>
+                                <th>Amount (₹)</th>
+                                <th>Share / Rate</th>
+                            </tr>
+                        </thead>
+                        <tbody id="scheduleBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!--  =============== ID-GEM : 04-12-18  ===============  -->
+        <!-- Calculation Type Guide -->
+        <section class="section" style="padding-top:0;">
+            <div class="container">
+                <div class="calc-panel" style="display:grid;gap:20px;">
+                    <div>
+                        <p class="eyebrow">CALCULATION TYPE GUIDE</p>
+                        <h2 style="font:700 18px Manrope,sans-serif;color:var(--navy);margin:4px 0 6px;">How each
+                            percentage mode works</h2>
+                        <p class="sub">Pick the calculation type that matches the question you want to answer.</p>
+                    </div>
+
+                    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;">
+                        <div
+                            style="padding:14px 16px;border-radius:12px;background:#f8fbff;border:1px solid var(--border);">
+                            <strong
+                                style="display:block;font:700 14px Manrope,sans-serif;color:var(--navy);margin-bottom:6px;">X%
+                                of Value (Amount)</strong>
+                            <p class="sub" style="margin:0;font-size:12.5px;">Calculates <strong>X%</strong> of base
+                                amount <strong>Y</strong> (<strong>(X ÷ 100) × Y</strong>), and displays the resulting
+                                values after adding or subtracting that percentage.</p>
+                        </div>
+
+                        <div
+                            style="padding:14px 16px;border-radius:12px;background:#f8fbff;border:1px solid var(--border);">
+                            <strong
+                                style="display:block;font:700 14px Manrope,sans-serif;color:var(--navy);margin-bottom:6px;">X
+                                is what % of Y</strong>
+                            <p class="sub" style="margin:0;font-size:12.5px;">Finds the percentage share of part
+                                <strong>X</strong> inside whole <strong>Y</strong> (<strong>(X ÷ Y) × 100</strong>),
+                                along with the remaining difference.</p>
+                        </div>
+
+                        <div
+                            style="padding:14px 16px;border-radius:12px;background:#f8fbff;border:1px solid var(--border);">
+                            <strong
+                                style="display:block;font:700 14px Manrope,sans-serif;color:var(--navy);margin-bottom:6px;">Percentage
+                                Change (From X to Y)</strong>
+                            <p class="sub" style="margin:0;font-size:12.5px;">Measures percentage increase or decrease
+                                from initial value <strong>X</strong> to final value <strong>Y</strong> (<strong>((Y −
+                                    X) ÷ |X|) × 100</strong>) and shows the net rupee difference.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!--  =============== ID-GEM : 04-12-18  ===============  -->
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-grid">
+            <div>
+                <a class="brand footer-brand" href="../index.html"><span
+                        class="brand-icon">₹</span>Finance<span>Calc</span></a>
+                <p>Simple financial calculators for everyday decisions in India.</p>
+            </div>
+            <div>
+                <h4>Calculators</h4>
+                <a href="../calculator/emi.html">EMI Calculator</a>
+                <a href="../calculator/fd.html">FD Calculator</a>
+                <a href="../calculator/rd.html">RD Calculator</a>
+                <a href="../calculator/ppf.html">PPF Calculator</a>
+            </div>
+            <div>
+                <h4>Explore</h4>
+                <a href="../index.html#about">About</a>
+                <a href="../index.html#faq">FAQs</a>
+                <a href="../contact.html">Contact</a>
+            </div>
+            <div>
+                <h4>Information</h4>
+                <a href="../privacy-policy.html">Privacy policy</a>
+                <a href="../disclaimer.html">Disclaimer</a>
+            </div>
+        </div>
+        <div class="container footer-bottom">
+            <span>© <span id="currentYear"></span> FinanceCalc. All rights reserved.</span>
+            <span>Made for clearer financial calculations in India.</span>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/percentage.js"></script>
+</body>
+
+</html>
+<!--  =============== ID-GEM : 04-12-11  ===============  -->
