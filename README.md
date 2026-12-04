@@ -28,7 +28,7 @@ For official inquiries regarding this domain or project name, please contact:
 * **Email:** [invalid7770@gmail.com]
 
 ---
-*© 2026 [Animesh Pal or Organization]. All Rights Reserved.*
+*© 2026 [Animesh Pal]. All Rights Reserved.*
 
 ## LIVE WEBSITE LINK
 Site is live at https://002pal.github.io/Financecalc/
