@@ -174,7 +174,6 @@ document.addEventListener("DOMContentLoaded", () => {
     const formatCommas = (val) => numberFormatter.format(Math.round(val || 0));
     const parseAmount = (str) => Number(String(str).replace(/[^0-9]/g, "")) || 0;
 
-    //  =============== ID-GEM : 05-12-22 ===============
     // Bank Dropdown / Rate Panel Elements
     const bankButtonsWrap = document.getElementById("bankButtonsWrap");
     const bankRateDropdown = document.getElementById("bankRateDropdown");
@@ -184,11 +183,10 @@ document.addEventListener("DOMContentLoaded", () => {
     const closeBankDropdownBtn = document.getElementById("closeBankDropdownBtn");
     const applyGeneralRateBtn = document.getElementById("applyGeneralRateBtn");
     const applySeniorRateBtn = document.getElementById("applySeniorRateBtn");
-    //  =============== ID-GEM : 05-12-22 ===============
 
-    // Inputs & Sliders
-    const monthlyInput = document.getElementById("rdMonthly");
-    const monthlyRange = document.getElementById("rdMonthlyRange");
+    // Inputs & Sliders (matched to rd.html IDs)
+    const monthlyInput = document.getElementById("monthlyDeposit");
+    const monthlyRange = document.getElementById("monthlyDepositRange");
     const rateInput = document.getElementById("rdRate");
     const rateRange = document.getElementById("rdRateRange");
     const tenureInput = document.getElementById("rdTenure");
@@ -226,7 +224,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const barInterestVal = document.getElementById("barInterestVal");
 
     const maturityLine = document.getElementById("maturityLine");
-    const principalLine = document.getElementById("principalLine");
+    const investedLine = document.getElementById("investedLine") || document.getElementById("principalLine");
     const interestLine = document.getElementById("interestLine");
     const graphStartLabel = document.getElementById("graphStartLabel");
     const graphMaxLabel = document.getElementById("graphMaxLabel");
@@ -236,13 +234,16 @@ document.addEventListener("DOMContentLoaded", () => {
     const resetBtn = document.getElementById("resetBtn");
     const downloadCsvBtn = document.getElementById("downloadCsvBtn");
 
+    if (!monthlyInput || !monthlyRange || !rateInput || !rateRange || !tenureInput || !tenureRange) {
+        return;
+    }
+
     let tenureUnit = "years";
     let activeChart = "donut";
     let currentSchedule = [];
-    let activeBankId = null;        //  =============== ID-GEM : 05-12-22 ===============
+    let activeBankId = null;
     const CIRCUMFERENCE = 2 * Math.PI * 54;
 
-    //  =============== ID-GEM : 05-12-22 ===============
     const freqLabels = {
         4: "Quarterly",
         12: "Monthly",
@@ -252,7 +253,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function applyRateToCalculator(rate, years) {
         const cleanRate = Number(rate) || 0;
-        rateInput.value = cleanRate.toFixed(2);
+        rateInput.value = cleanRate.toFixed(1);
         rateRange.value = Math.min(15, Math.max(1, cleanRate));
 
         if (years) {
@@ -262,13 +263,14 @@ document.addEventListener("DOMContentLoaded", () => {
             tenureRange.max = "10";
             tenureInput.value = Math.min(10, years);
             tenureRange.value = Math.min(10, years);
-            tenureMinLabel.textContent = "1 Yr";
-            tenureMaxLabel.textContent = "10 Yrs";
+            if (tenureMinLabel) tenureMinLabel.textContent = "1 Yr";
+            if (tenureMaxLabel) tenureMaxLabel.textContent = "10 Yrs";
         }
         recalculate();
     }
 
     function renderBankDropdown(bank) {
+        if (!bankRateDropdown || !selectedBankTitle || !selectedBankNote || !bankRatesBody) return;
         if (!bank) {
             bankRateDropdown.hidden = true;
             return;
@@ -278,7 +280,7 @@ document.addEventListener("DOMContentLoaded", () => {
         selectedBankNote.textContent = bank.note;
 
         const topSlab = bank.slabs[bank.slabs.length - 1] || bank.slabs[0];
-        if (topSlab) {
+        if (topSlab && applyGeneralRateBtn && applySeniorRateBtn) {
             applyGeneralRateBtn.textContent = `Use General (${topSlab.general.toFixed(2)}%)`;
             applyGeneralRateBtn.onclick = () => applyRateToCalculator(topSlab.general, topSlab.applyYears);
 
@@ -305,7 +307,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     function initBankSelector() {
-        if (!bankButtonsWrap) return;
+        if (!bankButtonsWrap || !bankRateDropdown) return;
 
         bankButtonsWrap.innerHTML = INDIAN_BANK_RD_RATES.map(
             (bank) => `<button type="button" class="unit-btn bank-pill-btn" data-bank-id="${bank.id}">${bank.name}</button>`
@@ -348,7 +350,6 @@ document.addEventListener("DOMContentLoaded", () => {
             });
         }
     }
-    //  =============== ID-GEM : 05-12-22 ===============
 
     function updateVisuals(result) {
         const { invested, interest, maturity, schedule } = result;
@@ -359,21 +360,25 @@ document.addEventListener("DOMContentLoaded", () => {
         // 1. Donut
         const principalDash = investedRatio * CIRCUMFERENCE;
         const interestDash = (1 - investedRatio) * CIRCUMFERENCE;
-        principalArc.style.strokeDasharray = `${principalDash} ${CIRCUMFERENCE}`;
-        principalArc.style.strokeDashoffset = "0";
-        interestArc.style.strokeDasharray = `${interestDash} ${CIRCUMFERENCE}`;
-        interestArc.style.strokeDashoffset = `${-principalDash}`;
+        if (principalArc) {
+            principalArc.style.strokeDasharray = `${principalDash} ${CIRCUMFERENCE}`;
+            principalArc.style.strokeDashoffset = "0";
+        }
+        if (interestArc) {
+            interestArc.style.strokeDasharray = `${interestDash} ${CIRCUMFERENCE}`;
+            interestArc.style.strokeDashoffset = `${-principalDash}`;
+        }
 
-        principalPctEl.textContent = `${pPct}%`;
-        interestPctEl.textContent = `${iPct}%`;
+        if (principalPctEl) principalPctEl.textContent = `${pPct}%`;
+        if (interestPctEl) interestPctEl.textContent = `${iPct}%`;
 
         // 2. Stacked Bar
-        barPrincipalPct.textContent = `${pPct}%`;
-        barInterestPct.textContent = `${iPct}%`;
-        barPrincipalSeg.style.width = `${pPct}%`;
-        barInterestSeg.style.width = `${iPct}%`;
-        barPrincipalVal.textContent = formatINR(invested);
-        barInterestVal.textContent = formatINR(interest);
+        if (barPrincipalPct) barPrincipalPct.textContent = `${pPct}%`;
+        if (barInterestPct) barInterestPct.textContent = `${iPct}%`;
+        if (barPrincipalSeg) barPrincipalSeg.style.width = `${pPct}%`;
+        if (barInterestSeg) barInterestSeg.style.width = `${iPct}%`;
+        if (barPrincipalVal) barPrincipalVal.textContent = formatINR(invested);
+        if (barInterestVal) barInterestVal.textContent = formatINR(interest);
 
         // 3. Combined Graph with X (Time) and Y (Amount) bounds
         const plotLeft = 26;
@@ -411,16 +416,17 @@ document.addEventListener("DOMContentLoaded", () => {
             intPts.push(`${x},${toY(row.cumulativeInterest)}`);
         });
 
-        maturityLine.setAttribute("points", matPts.join(" "));
-        principalLine.setAttribute("points", priPts.join(" "));
-        interestLine.setAttribute("points", intPts.join(" "));
+        if (maturityLine) maturityLine.setAttribute("points", matPts.join(" "));
+        if (investedLine) investedLine.setAttribute("points", priPts.join(" "));
+        if (interestLine) interestLine.setAttribute("points", intPts.join(" "));
 
         if (graphStartLabel) graphStartLabel.textContent = "Month 1 (Time)";
         if (graphMaxLabel) graphMaxLabel.textContent = `Peak: ${formatINR(maxVal)}`;
-        graphEndLabel.textContent = `Month ${schedule.length} (Time)`;
+        if (graphEndLabel) graphEndLabel.textContent = `Month ${schedule.length} (Time)`;
     }
 
     function renderSchedule(schedule) {
+        if (!scheduleBody) return;
         scheduleBody.innerHTML = schedule
             .map(
                 (row) => `
@@ -443,7 +449,7 @@ document.addEventListener("DOMContentLoaded", () => {
             tenureUnit === "years"
                 ? Math.min(120, Math.max(1, Math.round(rawTenure * 12)))
                 : Math.min(120, Math.max(1, Math.round(rawTenure)));
-        const compoundsPerYear = Number(freqSelect.value) || 4;
+        const compoundsPerYear = freqSelect ? Number(freqSelect.value) || 4 : 4;
 
         const result = calculateRdSchedule({
             monthlyDeposit,
@@ -454,12 +460,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
         currentSchedule = result.schedule;
 
-        maturityValueEl.textContent = formatINR(result.maturity);
-        tenureSummaryEl.textContent = `${tenureMonths} ${tenureMonths === 1 ? "month" : "months"}`;
-        freqSummaryEl.textContent = freqLabels[compoundsPerYear] || "Quarterly";
-        summaryInvestedEl.textContent = formatINR(result.invested);
-        summaryInterestEl.textContent = formatINR(result.interest);
-        summaryMaturityEl.textContent = formatINR(result.maturity);
+        if (maturityValueEl) maturityValueEl.textContent = formatINR(result.maturity);
+        if (tenureSummaryEl) {
+            tenureSummaryEl.textContent = `${tenureMonths} ${tenureMonths === 1 ? "month" : "months"}`;
+        }
+        if (freqSummaryEl) freqSummaryEl.textContent = freqLabels[compoundsPerYear] || "Quarterly";
+        if (summaryInvestedEl) summaryInvestedEl.textContent = formatINR(result.invested);
+        if (summaryInterestEl) summaryInterestEl.textContent = formatINR(result.interest);
+        if (summaryMaturityEl) summaryMaturityEl.textContent = formatINR(result.maturity);
 
         updateVisuals(result);
         renderSchedule(result.schedule);
@@ -498,7 +506,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     bindPair(rateInput, rateRange);
     bindPair(tenureInput, tenureRange);
-    freqSelect.addEventListener("change", recalculate);
+    if (freqSelect) freqSelect.addEventListener("change", recalculate);
 
     // Chart Switcher
     chartButtons.forEach((btn) => {
@@ -506,10 +514,10 @@ document.addEventListener("DOMContentLoaded", () => {
             activeChart = btn.dataset.chart;
             chartButtons.forEach((b) => b.classList.toggle("active", b === btn));
 
-            viewDonut.hidden = activeChart !== "donut";
-            viewBar.hidden = activeChart !== "bar";
-            viewGraph.hidden = activeChart !== "graph";
-            chartLegend.style.display = activeChart === "donut" ? "grid" : "none";
+            if (viewDonut) viewDonut.hidden = activeChart !== "donut";
+            if (viewBar) viewBar.hidden = activeChart !== "bar";
+            if (viewGraph) viewGraph.hidden = activeChart !== "graph";
+            if (chartLegend) chartLegend.style.display = activeChart === "donut" ? "grid" : "none";
         });
     });
 
@@ -529,16 +537,16 @@ document.addEventListener("DOMContentLoaded", () => {
                 tenureRange.max = "120";
                 tenureInput.value = converted;
                 tenureRange.value = converted;
-                tenureMinLabel.textContent = "1 Mo";
-                tenureMaxLabel.textContent = "120 Mos";
+                if (tenureMinLabel) tenureMinLabel.textContent = "1 Mo";
+                if (tenureMaxLabel) tenureMaxLabel.textContent = "120 Mos";
             } else {
                 const converted = Math.min(10, Math.max(1, Math.round(currentVal / 12)));
                 tenureInput.max = "10";
                 tenureRange.max = "10";
                 tenureInput.value = converted;
                 tenureRange.value = converted;
-                tenureMinLabel.textContent = "1 Yr";
-                tenureMaxLabel.textContent = "10 Yrs";
+                if (tenureMinLabel) tenureMinLabel.textContent = "1 Yr";
+                if (tenureMaxLabel) tenureMaxLabel.textContent = "10 Yrs";
             }
 
             tenureUnit = nextUnit;
@@ -547,50 +555,54 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     // Reset Button
-    resetBtn.addEventListener("click", () => {
-        tenureUnit = "years";
-        unitButtons.forEach((b) => b.classList.toggle("active", b.dataset.unit === "years"));
+    if (resetBtn) {
+        resetBtn.addEventListener("click", () => {
+            tenureUnit = "years";
+            unitButtons.forEach((b) => b.classList.toggle("active", b.dataset.unit === "years"));
 
-        monthlyInput.value = "10,000";
-        monthlyRange.value = "10000";
-        rateInput.value = "6.50";
-        rateRange.value = "6.50";
-        tenureInput.max = "10";
-        tenureRange.max = "10";
-        tenureInput.value = "5";
-        tenureRange.value = "5";
-        freqSelect.value = "4";
-        tenureMinLabel.textContent = "1 Yr";
-        tenureMaxLabel.textContent = "10 Yrs";
+            monthlyInput.value = "5,000";
+            monthlyRange.value = "5000";
+            rateInput.value = "6.8";
+            rateRange.value = "6.8";
+            tenureInput.max = "10";
+            tenureRange.max = "10";
+            tenureInput.value = "3";
+            tenureRange.value = "3";
+            if (freqSelect) freqSelect.value = "4";
+            if (tenureMinLabel) tenureMinLabel.textContent = "1 Yr";
+            if (tenureMaxLabel) tenureMaxLabel.textContent = "10 Yrs";
 
-        recalculate();
-    });
+            recalculate();
+        });
+    }
 
     // Download CSV
-    downloadCsvBtn.addEventListener("click", () => {
-        if (!currentSchedule.length) return;
+    if (downloadCsvBtn) {
+        downloadCsvBtn.addEventListener("click", () => {
+            if (!currentSchedule.length) return;
 
-        const headers = ["Month", "Monthly Deposit (INR)", "Cumulative Invested (INR)", "Cumulative Interest (INR)", "Maturity Value (INR)"];
-        const rows = currentSchedule.map((r) => [
-            r.month,
-            Math.round(r.deposit),
-            Math.round(r.cumulativeInvested),
-            Math.round(r.cumulativeInterest),
-            Math.round(r.maturityValue),
-        ]);
+            const headers = ["Month", "Monthly Deposit (INR)", "Cumulative Invested (INR)", "Cumulative Interest (INR)", "Maturity Value (INR)"];
+            const rows = currentSchedule.map((r) => [
+                r.month,
+                Math.round(r.deposit),
+                Math.round(r.cumulativeInvested),
+                Math.round(r.cumulativeInterest),
+                Math.round(r.maturityValue),
+            ]);
 
-        const csvContent = [headers, ...rows].map((row) => row.join(",")).join("\n");
-        const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
-        const url = URL.createObjectURL(blob);
+            const csvContent = [headers, ...rows].map((row) => row.join(",")).join("\n");
+            const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+            const url = URL.createObjectURL(blob);
 
-        const link = document.createElement("a");
-        link.href = url;
-        link.download = "FinanceCalc-RD-Schedule.csv";
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
-        URL.revokeObjectURL(url);
-    });
+            const link = document.createElement("a");
+            link.href = url;
+            link.download = "FinanceCalc-RD-Schedule.csv";
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+        });
+    }
 
     //  =============== ID-GEM : 05-12-22 ===============
     initBankSelector();
