@@ -1,0 +1,349 @@
+<!-- ========== ID-GEM : 05-12-26 ========= -->
+<!doctype html>
+<html lang="en-IN">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description"
+        content="Free Home Loan EMI Calculator for India. Calculate monthly housing loan EMI, total interest, amortization schedule, and compare bank home loan rates.">
+    <meta name="theme-color" content="#102a43">
+    <title>Home Loan Calculator – FinanceCalc</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/calculator.css">
+</head>
+
+<body data-loan-category="home">
+    <!-- Header -->
+    <header class="header">
+        <div class="container nav-wrap">
+            <a class="brand" href="../index.html"><span class="brand-icon">₹</span>Finance<span>Calc</span></a>
+            <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
+            <nav id="mainNav">
+                <a href="../index.html">Home</a>
+                <a href="../index.html#calculators">Calculators</a>
+                <a href="../index.html#about">About</a>
+                <a href="../index.html#faq">FAQs</a>
+            </nav>
+            <a class="nav-cta" href="../index.html#calculators">All tools →</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- Page Header & Breadcrumb -->
+        <section class="calc-hero">
+            <div class="container">
+                <nav class="breadcrumb" aria-label="Breadcrumb">
+                    <a href="../index.html">Home</a> <span>/</span>
+                    <a href="../index.html#calculators">Calculators</a> <span>/</span>
+                    <span>Home Loan Calculator</span>
+                </nav>
+                <div class="calc-title-row">
+                    <div>
+                        <span class="badge-pill">LOANS</span>
+                        <h1>Home Loan Calculator</h1>
+                        <p class="sub">Estimate your monthly home loan EMI, total interest cost over up to 30 years, and
+                            compare bank home loan rates.</p>
+                    </div>
+                    <a class="plain-link" href="../index.html#calculators">← Back to all calculators</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Top Section: Indian Banks Home Loan Rates -->
+        <section class="section" style="padding-top:24px;padding-bottom:8px;">
+            <div class="container">
+                <div class="calc-panel" style="display:grid;gap:14px;">
+                    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
+                        <div>
+                            <h1 class="eyebrow" style="margin:0 0 4px;">INDIAN BANK HOME LOAN RATES</h1>
+                            <h2 style="font:700 17px Manrope,sans-serif;color:var(--navy);margin:0;">Select a bank to
+                                view Home Loan interest rates</h2>
+                        </div>
+                        <span class="sub" style="margin:0;font-size:12px;">Click any bank pill to open its dropdown ·</span>
+                    </div>
+
+                    <!-- Bank Selector Pills -->
+                    <div id="bankButtonsWrap" role="tablist" aria-label="Indian banks home loan rates"
+                        style="display:flex;flex-wrap:wrap;gap:8px;"></div>
+
+                    <!-- Expandable Dropdown / Rate Panel for Selected Bank -->
+                    <div id="bankRateDropdown" hidden
+                        style="padding:16px;border-radius:12px;background:#f8fbff;border:1px solid var(--border);display:grid;gap:14px;">
+                        <div
+                            style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
+                            <div>
+                                <strong id="selectedBankTitle"
+                                    style="font:700 15px Manrope,sans-serif;color:var(--navy);"></strong>
+                                <div id="selectedBankNote" class="sub" style="margin:2px 0 0;font-size:12px;"></div>
+                            </div>
+                            <button type="button" class="btn-reset" id="closeBankDropdownBtn"
+                                aria-label="Close bank rate panel">✕</button>
+                        </div>
+
+                        <div class="table-wrap" style="margin:0;">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Home Loan Slab</th>
+                                        <th>Standard Rate (p.a.)</th>
+                                        <th>Women / Special Rate (p.a.)</th>
+                                        <th>Apply to Calculator</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="bankRatesBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Interactive Calculator -->
+        <section class="calc-workspace">
+            <div class="container calc-grid">
+
+                <!-- Left Card: User Inputs -->
+                <div class="calc-panel">
+                    <div class="panel-head">
+                        <h2>Home loan details</h2>
+                        <button type="button" class="btn-reset" id="resetBtn">Reset</button>
+                    </div>
+
+                    <!-- Home Loan Amount -->
+                    <div class="input-group">
+                        <div class="label-row">
+                            <label for="loanAmount">Home loan amount</label>
+                            <div class="input-box">
+                                <span>₹</span>
+                                <input type="text" inputmode="numeric" id="loanAmount" value="50,00,000"
+                                    aria-label="Home loan amount in rupees">
+                            </div>
+                        </div>
+                        <input type="range" id="loanAmountRange" min="100000" max="50000000" step="50000"
+                            value="5000000">
+                        <div class="range-limits"><span>₹1,00,000</span><span>₹5,00,00,000</span></div>
+                    </div>
+
+                    <!-- Annual Interest Rate -->
+                    <div class="input-group">
+                        <div class="label-row">
+                            <label for="interestRate">Interest rate (p.a.)</label>
+                            <div class="input-box">
+                                <input type="number" id="interestRate" min="0" max="25" step="0.05" value="8.50">
+                                <span>%</span>
+                            </div>
+                        </div>
+                        <input type="range" id="interestRateRange" min="6" max="16" step="0.05" value="8.50">
+                        <div class="range-limits"><span>6%</span><span>16%</span></div>
+                    </div>
+
+                    <!-- Loan Tenure -->
+                    <div class="input-group">
+                        <div class="label-row">
+                            <label for="loanTenure">Loan tenure</label>
+                            <div class="tenure-controls">
+                                <div class="input-box compact">
+                                    <input type="number" id="loanTenure" min="1" max="360" step="1" value="20">
+                                </div>
+                                <div class="unit-toggle" role="group" aria-label="Tenure unit">
+                                    <button type="button" class="unit-btn active" data-unit="years">Yr</button>
+                                    <button type="button" class="unit-btn" data-unit="months">Mo</button>
+                                </div>
+                            </div>
+                        </div>
+                        <input type="range" id="loanTenureRange" min="1" max="30" step="1" value="20">
+                        <div class="range-limits">
+                            <span id="tenureMinLabel">1 Yr</span>
+                            <span id="tenureMaxLabel">30 Yrs</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Card: Instant Results & Switchable Charts -->
+                <div class="calc-panel result-panel">
+                    <div class="result-top-row">
+                        <div>
+                            <p class="eyebrow">MONTHLY HOME LOAN EMI</p>
+                            <div class="emi-highlight" id="monthlyEmi">₹43,391</div>
+                        </div>
+                        <div class="unit-toggle chart-toggle" role="group" aria-label="Visualization style">
+                            <button type="button" class="chart-btn active" data-chart="donut">Donut</button>
+                            <button type="button" class="chart-btn" data-chart="bar">Bar</button>
+                            <button type="button" class="chart-btn" data-chart="graph">Graph</button>
+                        </div>
+                    </div>
+
+                    <p class="result-note">Estimated monthly payment for <strong id="tenureSummary">240 months</strong>
+                    </p>
+
+                    <!-- Visual Container -->
+                    <div class="chart-wrap">
+                        <!-- View 1: Donut Chart -->
+                        <div class="chart-view active" id="viewDonut">
+                            <svg class="donut" viewBox="0 0 140 140" aria-label="Principal vs Interest donut chart">
+                                <circle class="donut-bg" cx="70" cy="70" r="54"></circle>
+                                <circle class="donut-principal" id="principalArc" cx="70" cy="70" r="54"></circle>
+                                <circle class="donut-interest" id="interestArc" cx="70" cy="70" r="54"></circle>
+                            </svg>
+                        </div>
+
+                        <!-- View 2: Stacked Comparison Bar -->
+                        <div class="chart-view" id="viewBar" hidden>
+                            <div class="bar-chart-box">
+                                <div class="bar-labels">
+                                    <span>Principal (<strong id="barPrincipalPct">48%</strong>)</span>
+                                    <span>Interest (<strong id="barInterestPct">52%</strong>)</span>
+                                </div>
+                                <div class="stacked-bar">
+                                    <div class="bar-seg principal" id="barPrincipalSeg" style="width: 48%"></div>
+                                    <div class="bar-seg interest" id="barInterestSeg" style="width: 52%"></div>
+                                </div>
+                                <div class="bar-values">
+                                    <span id="barPrincipalVal">₹50,00,000</span>
+                                    <span id="barInterestVal">₹54,13,879</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- View 3: Combined Graph -->
+                        <div class="chart-view" id="viewGraph" hidden>
+                            <div class="line-graph-box">
+                                <div class="graph-series-legend" aria-label="Graph line legend">
+                                    <span><i class="series-dot emi"></i>Balance</span>
+                                    <span><i class="series-dot principal"></i>Principal</span>
+                                    <span><i class="series-dot interest"></i>Interest</span>
+                                </div>
+                                <div class="graph-plot-wrap">
+                                    <span class="y-axis-tag">₹ (Amount)</span>
+                                    <svg class="line-graph" viewBox="0 0 260 110" preserveAspectRatio="none"
+                                        aria-label="Home loan balance, principal, and interest graph">
+                                        <line x1="24" y1="52" x2="256" y2="52" class="graph-grid-line"></line>
+                                        <line x1="24" y1="8" x2="24" y2="96" class="graph-axis-line"></line>
+                                        <line x1="24" y1="96" x2="256" y2="96" class="graph-axis-line"></line>
+
+                                        <polyline id="emiLine" fill="none" stroke="#102a43" stroke-width="2.2"
+                                            stroke-linecap="round" stroke-linejoin="round" points=""></polyline>
+                                        <polyline id="principalLine" fill="none" stroke="#2878d0" stroke-width="2.2"
+                                            stroke-linecap="round" stroke-linejoin="round" points=""></polyline>
+                                        <polyline id="interestLine" fill="none" stroke="#20a879" stroke-width="2.2"
+                                            stroke-linecap="round" stroke-linejoin="round" points=""></polyline>
+                                    </svg>
+                                </div>
+                                <div class="graph-axis">
+                                    <span>Month 1 (Time)</span>
+                                    <span id="graphMaxLabel">Peak ₹</span>
+                                    <span id="graphEndLabel">Month 240 (Time)</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Shared Legend -->
+                        <div class="legend" id="chartLegend">
+                            <div class="legend-item">
+                                <span class="dot principal"></span>
+                                <div>
+                                    <small>Principal amount</small>
+                                    <strong id="principalPct">48%</strong>
+                                </div>
+                            </div>
+                            <div class="legend-item">
+                                <span class="dot interest"></span>
+                                <div>
+                                    <small>Total interest</small>
+                                    <strong id="interestPct">52%</strong>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Summary Breakdown -->
+                    <div class="breakdown-list">
+                        <div class="breakdown-row">
+                            <span>Home loan amount</span>
+                            <strong id="summaryPrincipal">₹50,00,000</strong>
+                        </div>
+                        <div class="breakdown-row">
+                            <span>Total interest payable</span>
+                            <strong id="summaryInterest">₹54,13,879</strong>
+                        </div>
+                        <div class="breakdown-row total">
+                            <span>Total repayment</span>
+                            <strong id="summaryTotal">₹1,04,13,879</strong>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Monthly Repayment Schedule -->
+        <section class="section schedule-section">
+            <div class="container">
+                <div class="schedule-head">
+                    <div>
+                        <p class="eyebrow">AMORTIZATION BREAKDOWN</p>
+                        <h2>Home loan repayment schedule</h2>
+                    </div>
+                    <button type="button" class="btn primary" id="downloadCsvBtn">Download CSV ↓</button>
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Month</th>
+                                <th>Monthly EMI</th>
+                                <th>Principal Paid</th>
+                                <th>Interest Paid</th>
+                                <th>Remaining Balance</th>
+                            </tr>
+                        </thead>
+                        <tbody id="scheduleBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-grid">
+            <div>
+                <a class="brand footer-brand" href="../index.html"><span
+                        class="brand-icon">₹</span>Finance<span>Calc</span></a>
+                <p>Simple financial calculators for everyday decisions in India.</p>
+            </div>
+            <div>
+                <h4>Calculators</h4>
+                <a href="emi.html">EMI Calculator</a>
+                <a href="home-loan.html">Home Loan Calculator</a>
+                <a href="car-loan.html">Car Loan Calculator</a>
+                <a href="fd.html">FD Calculator</a>
+                <a href="rd.html">RD Calculator</a>
+                <a href="ppf.html">PPF Calculator</a>
+            </div>
+            <div>
+                <h4>Explore</h4>
+                <a href="../index.html#about">About</a>
+                <a href="../index.html#faq">FAQs</a>
+                <a href="../contact.html">Contact</a>
+            </div>
+            <div>
+                <h4>Information</h4>
+                <a href="../privacy-policy.html">Privacy policy</a>
+                <a href="../disclaimer.html">Disclaimer</a>
+            </div>
+        </div>
+        <div class="container footer-bottom">
+            <span>© <span id="currentYear"></span> FinanceCalc. All rights reserved.</span>
+            <span>Made for clearer financial calculations in India.</span>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/emi.js"></script>
+</body>
+
+</html>
+<!-- ========== ID-GEM : 05-12-26 ========= -->
