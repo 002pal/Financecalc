@@ -1,4 +1,116 @@
 //  =============== ID-GEM : 04-12-07 ===============
+
+//  =============== ID-GEM : 05-12-22 ===============
+// Editable Indian Bank RD Interest Rates (General & Senior Citizen)
+// Update slab numbers below anytime from official bank rate cards.
+const INDIAN_BANK_RD_RATES = [
+    {
+        id: "sbi",
+        name: "State Bank of India (SBI)",
+        note: "Indicative RD slabs for General & Senior Citizens. Edit exact published slab rates anytime.",
+        slabs: [
+            { tenure: "1 year", general: 6.80, senior: 7.30, applyYears: 1 },
+            { tenure: "2 years", general: 7.00, senior: 7.50, applyYears: 2 },
+            { tenure: "3 years", general: 6.75, senior: 7.25, applyYears: 3 },
+            { tenure: "5 years", general: 6.50, senior: 7.00, applyYears: 5 },
+        ],
+    },
+    {
+        id: "hdfc",
+        name: "HDFC Bank",
+        note: "Indicative RD slabs for General & Senior Citizens. Edit exact published slab rates anytime.",
+        slabs: [
+            { tenure: "1 year", general: 6.60, senior: 7.10, applyYears: 1 },
+            { tenure: "2 years", general: 7.00, senior: 7.50, applyYears: 2 },
+            { tenure: "3 years", general: 7.00, senior: 7.50, applyYears: 3 },
+            { tenure: "5 years", general: 7.00, senior: 7.50, applyYears: 5 },
+        ],
+    },
+    {
+        id: "icici",
+        name: "ICICI Bank",
+        note: "Indicative RD slabs for General & Senior Citizens. Edit exact published slab rates anytime.",
+        slabs: [
+            { tenure: "6 months", general: 4.50, senior: 5.00, applyYears: 1 },
+            { tenure: "1 year", general: 6.25, senior: 6.75, applyYears: 1 },
+            { tenure: "2 years", general: 6.30, senior: 6.80, applyYears: 2 },
+            { tenure: "3 years", general: 6.55, senior: 7.05, applyYears: 3 },
+            { tenure: "5 years", general: 6.60, senior: 7.20, applyYears: 5 },
+        ],
+    },
+    {
+        id: "axis",
+        name: "Axis Bank",
+        note: "Indicative RD slabs for General & Senior Citizens. Edit exact published slab rates anytime.",
+        slabs: [
+            { tenure: "1 year", general: 6.70, senior: 7.20, applyYears: 1 },
+            { tenure: "3 years", general: 7.10, senior: 7.85, applyYears: 3 },
+            { tenure: "5 years", general: 7.00, senior: 7.75, applyYears: 5 },
+        ],
+    },
+    {
+        id: "pnb",
+        name: "Punjab National Bank (PNB)",
+        note: "Indicative RD slabs for General & Senior Citizens. Edit exact published slab rates anytime.",
+        slabs: [
+            { tenure: "1 year", general: 6.80, senior: 7.30, applyYears: 1 },
+            { tenure: "3 years", general: 7.05, senior: 7.55, applyYears: 3 },
+            { tenure: "5 years", general: 6.55, senior: 7.05, applyYears: 5 },
+        ],
+    },
+    {
+        id: "bob",
+        name: "Bank of Baroda",
+        note: "Indicative RD slabs for General & Senior Citizens. Edit exact published slab rates anytime.",
+        slabs: [
+            { tenure: "1 year", general: 6.85, senior: 7.35, applyYears: 1 },
+            { tenure: "3 years", general: 7.25, senior: 7.75, applyYears: 3 },
+            { tenure: "5 years", general: 6.50, senior: 7.00, applyYears: 5 },
+        ],
+    },
+    {
+        id: "canara",
+        name: "Canara Bank",
+        note: "Indicative RD slabs for General & Senior Citizens. Edit exact published slab rates anytime.",
+        slabs: [
+            { tenure: "1 year", general: 6.85, senior: 7.35, applyYears: 1 },
+            { tenure: "3 years", general: 6.80, senior: 7.30, applyYears: 3 },
+            { tenure: "5 years", general: 6.70, senior: 7.20, applyYears: 5 },
+        ],
+    },
+    {
+        id: "kotak",
+        name: "Kotak Mahindra Bank",
+        note: "Indicative RD slabs for General & Senior Citizens. Edit exact published slab rates anytime.",
+        slabs: [
+            { tenure: "1 year", general: 7.10, senior: 7.60, applyYears: 1 },
+            { tenure: "3 years", general: 7.00, senior: 7.50, applyYears: 3 },
+            { tenure: "5 years", general: 6.20, senior: 6.70, applyYears: 5 },
+        ],
+    },
+    {
+        id: "union",
+        name: "Union Bank of India",
+        note: "Indicative RD slabs for General & Senior Citizens. Edit exact published slab rates anytime.",
+        slabs: [
+            { tenure: "1 year", general: 6.75, senior: 7.25, applyYears: 1 },
+            { tenure: "3 years", general: 6.50, senior: 7.00, applyYears: 3 },
+            { tenure: "5 years", general: 6.50, senior: 7.00, applyYears: 5 },
+        ],
+    },
+    {
+        id: "idfc",
+        name: "IDFC FIRST Bank",
+        note: "Indicative RD slabs for General & Senior Citizens. Edit exact published slab rates anytime.",
+        slabs: [
+            { tenure: "1 year", general: 7.00, senior: 7.50, applyYears: 1 },
+            { tenure: "3 years", general: 6.75, senior: 7.25, applyYears: 3 },
+            { tenure: "5 years", general: 6.75, senior: 7.25, applyYears: 5 },
+        ],
+    },
+];
+//  =============== ID-GEM : 05-12-22 ===============
+
 // Core RD Quarterly-Compounding Schedule Engine
 function calculateRdSchedule({ monthlyDeposit, annualRate, tenureMonths }) {
     const deposit = Math.max(0, Number(monthlyDeposit) || 0);
@@ -65,6 +177,18 @@ document.addEventListener("DOMContentLoaded", () => {
     const formatCommas = (val) => numberFormatter.format(Math.round(val || 0));
     const parseAmount = (str) => Number(String(str).replace(/[^0-9]/g, "")) || 0;
 
+    //  =============== ID-GEM : 05-12-22 ===============
+    // Bank Dropdown / Rate Panel Elements
+    const bankButtonsWrap = document.getElementById("bankButtonsWrap");
+    const bankRateDropdown = document.getElementById("bankRateDropdown");
+    const selectedBankTitle = document.getElementById("selectedBankTitle");
+    const selectedBankNote = document.getElementById("selectedBankNote");
+    const bankRatesBody = document.getElementById("bankRatesBody");
+    const closeBankDropdownBtn = document.getElementById("closeBankDropdownBtn");
+    const applyGeneralRateBtn = document.getElementById("applyGeneralRateBtn");
+    const applySeniorRateBtn = document.getElementById("applySeniorRateBtn");
+    //  =============== ID-GEM : 05-12-22 ===============
+
     // Inputs & Sliders
     const depositInput = document.getElementById("monthlyDeposit");
     const depositRange = document.getElementById("monthlyDepositRange");
@@ -115,7 +239,116 @@ document.addEventListener("DOMContentLoaded", () => {
     let tenureUnit = "years";
     let activeChart = "donut";
     let currentSchedule = [];
+    let activeBankId = null;    //  =============== ID-GEM : 05-12-22 ===============
     const CIRCUMFERENCE = 2 * Math.PI * 54;
+
+    //  =============== ID-GEM : 05-12-22 ===============
+    const freqLabels = {
+        4: "Quarterly",
+        12: "Monthly",
+        2: "Half-Yearly",
+        1: "Yearly",
+    };
+
+    function applyRateToCalculator(rate, years) {
+        const cleanRate = Number(rate) || 0;
+        rateInput.value = cleanRate.toFixed(2);
+        rateRange.value = Math.min(15, Math.max(1, cleanRate));
+
+        if (years) {
+            tenureUnit = "years";
+            unitButtons.forEach((b) => b.classList.toggle("active", b.dataset.unit === "years"));
+            tenureInput.max = "10";
+            tenureRange.max = "10";
+            tenureInput.value = Math.min(10, years);
+            tenureRange.value = Math.min(10, years);
+            tenureMinLabel.textContent = "1 Yr";
+            tenureMaxLabel.textContent = "10 Yrs";
+        }
+        recalculate();
+    }
+
+    function renderBankDropdown(bank) {
+        if (!bank) {
+            bankRateDropdown.hidden = true;
+            return;
+        }
+
+        selectedBankTitle.textContent = `${bank.name} — RD Interest Rates`;
+        selectedBankNote.textContent = bank.note;
+
+        const topSlab = bank.slabs[bank.slabs.length - 1] || bank.slabs[0];
+        if (topSlab) {
+            applyGeneralRateBtn.textContent = `Use General (${topSlab.general.toFixed(2)}%)`;
+            applyGeneralRateBtn.onclick = () => applyRateToCalculator(topSlab.general, topSlab.applyYears);
+
+            applySeniorRateBtn.textContent = `Use Senior (${topSlab.senior.toFixed(2)}%)`;
+            applySeniorRateBtn.onclick = () => applyRateToCalculator(topSlab.senior, topSlab.applyYears);
+        }
+
+        bankRatesBody.innerHTML = bank.slabs
+            .map(
+                (slab) => `
+        <tr>
+          <td>${slab.tenure}</td>
+          <td><strong>${slab.general.toFixed(2)}%</strong></td>
+          <td><strong>${slab.senior.toFixed(2)}%</strong></td>
+          <td>
+            <button type="button" class="btn-reset apply-slab-btn" data-rate="${slab.general}" data-years="${slab.applyYears}">General</button>
+            <button type="button" class="btn-reset apply-slab-btn" data-rate="${slab.senior}" data-years="${slab.applyYears}">Senior</button>
+          </td>
+        </tr>`
+            )
+            .join("");
+
+        bankRateDropdown.hidden = false;
+    }
+
+    function initBankSelector() {
+        if (!bankButtonsWrap) return;
+
+        bankButtonsWrap.innerHTML = INDIAN_BANK_RD_RATES.map(
+            (bank) => `<button type="button" class="unit-btn bank-pill-btn" data-bank-id="${bank.id}">${bank.name}</button>`
+        ).join("");
+
+        bankButtonsWrap.addEventListener("click", (e) => {
+            const btn = e.target.closest("[data-bank-id]");
+            if (!btn) return;
+
+            const id = btn.dataset.bankId;
+            if (activeBankId === id && !bankRateDropdown.hidden) {
+                activeBankId = null;
+                bankButtonsWrap.querySelectorAll(".bank-pill-btn").forEach((b) => b.classList.remove("active"));
+                bankRateDropdown.hidden = true;
+                return;
+            }
+
+            activeBankId = id;
+            bankButtonsWrap.querySelectorAll(".bank-pill-btn").forEach((b) => {
+                b.classList.toggle("active", b.dataset.bankId === id);
+            });
+
+            const bank = INDIAN_BANK_RD_RATES.find((item) => item.id === id);
+            renderBankDropdown(bank);
+        });
+
+        if (bankRatesBody) {
+            bankRatesBody.addEventListener("click", (e) => {
+                const btn = e.target.closest(".apply-slab-btn");
+                if (!btn) return;
+                applyRateToCalculator(btn.dataset.rate, Number(btn.dataset.years) || 1);
+            });
+        }
+
+        if (closeBankDropdownBtn) {
+            closeBankDropdownBtn.addEventListener("click", () => {
+                activeBankId = null;
+                bankButtonsWrap.querySelectorAll(".bank-pill-btn").forEach((b) => b.classList.remove("active"));
+                bankRateDropdown.hidden = true;
+            });
+        }
+    }
+    //  =============== ID-GEM : 05-12-22 ===============
 
     function updateVisuals(result) {
         const { invested, interest, maturity, schedule } = result;
@@ -220,6 +453,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         maturityValueEl.textContent = formatINR(result.maturity);
         tenureSummaryEl.textContent = `${tenureMonths} ${tenureMonths === 1 ? "month" : "months"}`;
+        freqSummaryEl.textContent = freqLabels[compoundsPerYear] || "Quarterly";    //  =============== ID-GEM : 05-12-22 ===============
         summaryInvestedEl.textContent = formatINR(result.invested);
         summaryInterestEl.textContent = formatINR(result.interest);
         summaryMaturityEl.textContent = formatINR(result.maturity);
@@ -261,6 +495,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     bindPair(rateInput, rateRange);
     bindPair(tenureInput, tenureRange);
+    freqSelect.addEventListener("change", recalculate); //  =============== ID-GEM : 05-12-22 ===============
 
     // Chart Switcher
     chartButtons.forEach((btn) => {
@@ -353,6 +588,7 @@ document.addEventListener("DOMContentLoaded", () => {
         URL.revokeObjectURL(url);
     });
 
+    initBankSelector(); //  =============== ID-GEM : 05-12-22 ===============
     recalculate();
 });
 //  =============== ID-GEM : 04-12-07 ===============
