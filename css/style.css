@@ -335,49 +335,6 @@ input {
     bottom: 38px
 }
 
-.features {
-    border-bottom: 1px solid var(--line)
-}
-
-.feature-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 18px;
-    padding: 23px 0
-}
-
-.feature-grid>div {
-    display: flex;
-    align-items: center;
-    gap: 12px
-}
-
-.feature-grid b {
-    width: 38px;
-    height: 38px;
-    display: grid;
-    place-items: center;
-    border-radius: 10px;
-    background: #edf5ff;
-    color: var(--blue);
-    font-size: 18px
-}
-
-.feature-grid strong,
-.feature-grid small {
-    display: block
-}
-
-.feature-grid strong {
-    font-size: 11px;
-    color: var(--navy)
-}
-
-.feature-grid small {
-    font-size: 10px;
-    color: #8a99a7
-}
-
 .section {
     padding: 85px 0
 }
@@ -863,11 +820,6 @@ footer {
     .tag-two {
         left: 0;
         bottom: 12px
-    }
-
-    .feature-grid {
-        grid-template-columns: repeat(2, 1fr);
-        row-gap: 18px
     }
 
     .section {
