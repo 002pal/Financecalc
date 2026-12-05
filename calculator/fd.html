@@ -50,6 +50,64 @@
             </div>
         </section>
 
+        <!--  =============== ID-GEM : 05-12-21  ===============  -->
+        <!-- Top Section: Indian Banks FD Rates (Click bank to open dropdown/drawer) -->
+        <section class="section" style="padding-top:24px;padding-bottom:8px;">
+            <div class="container">
+                <div class="calc-panel" style="display:grid;gap:14px;">
+                    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
+                        <div>
+                            <p class="eyebrow" style="margin:0 0 2px;">INDIAN BANK FD RATES (GENERAL &amp; SENIOR
+                                CITIZEN)</p>
+                            <h2 style="font:700 17px Manrope,sans-serif;color:var(--navy);margin:0;">Select a bank to
+                                view interest rates</h2>
+                        </div>
+                        <span class="sub" style="margin:0;font-size:12px;">Click any bank name to open its rate dropdown
+                            ·</span>
+                    </div>
+
+                    <!-- Bank Selector Pills -->
+                    <div id="bankButtonsWrap" role="tablist" aria-label="Indian banks FD rates"
+                        style="display:flex;flex-wrap:wrap;gap:8px;"></div>
+
+                    <!-- Expandable Dropdown / Rate Panel for Selected Bank -->
+                    <div id="bankRateDropdown" hidden
+                        style="padding:16px;border-radius:12px;background:#f8fbff;border:1px solid var(--border);display:grid;gap:14px;">
+                        <div
+                            style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
+                            <div>
+                                <strong id="selectedBankTitle"
+                                    style="font:700 15px Manrope,sans-serif;color:var(--navy);"></strong>
+                                <div id="selectedBankNote" class="sub" style="margin:2px 0 0;font-size:12px;"></div>
+                            </div>
+                            <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+                                <button type="button" class="btn-reset" id="applyGeneralRateBtn">Use General
+                                    Rate</button>
+                                <button type="button" class="btn-reset" id="applySeniorRateBtn">Use Senior Rate</button>
+                                <button type="button" class="btn-reset" id="closeBankDropdownBtn"
+                                    aria-label="Close bank rate panel">✕</button>
+                            </div>
+                        </div>
+
+                        <div class="table-wrap" style="margin:0;">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Tenure Slab</th>
+                                        <th>General Rate (p.a.)</th>
+                                        <th>Senior Citizen Rate (p.a.)</th>
+                                        <th>Apply to Calculator</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="bankRatesBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!--  =============== ID-GEM : 05-12-21  ===============  -->
+
         <!-- Main Interactive Calculator -->
         <section class="calc-workspace">
             <div class="container calc-grid">
