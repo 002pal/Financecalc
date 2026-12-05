@@ -111,53 +111,50 @@ const INDIAN_BANK_RD_RATES = [
 ];
 //  =============== ID-GEM : 05-12-22 ===============
 
-// Core RD Quarterly-Compounding Schedule Engine
-function calculateRdSchedule({ monthlyDeposit, annualRate, tenureMonths }) {
+// Core RD Schedule Engine (Compounded installments over tenureMonths)
+function calculateRdSchedule({ monthlyDeposit, annualRate, tenureMonths, compoundsPerYear }) {
     const deposit = Math.max(0, Number(monthlyDeposit) || 0);
     const rate = Math.max(0, Number(annualRate) || 0) / 100;
     const months = Math.max(1, Math.min(120, Math.round(Number(tenureMonths) || 1)));
+    const freq = Math.max(1, Number(compoundsPerYear) || 4);
 
-    const quartersPerYear = 4;
-    const quarterlyRate = rate / quartersPerYear;
-
-    let cumulativeInvested = 0;
     const schedule = [];
 
-    for (let month = 1; month <= months; month++) {
-        cumulativeInvested += deposit;
+    for (let m = 1; m <= months; m++) {
+        const cumulativeInvested = deposit * m;
+        let maturityAtM = 0;
 
-        // Each instalment k earns quarterly-compounded interest for (months - k + 1) / 12 years
-        let projectedValue = 0;
-        if (quarterlyRate === 0) {
-            projectedValue = deposit * month;
+        if (rate === 0) {
+            maturityAtM = cumulativeInvested;
         } else {
-            for (let k = 1; k <= month; k++) {
-                const yearsRemaining = (month - k + 1) / 12;
-                projectedValue += deposit * Math.pow(1 + quarterlyRate, quartersPerYear * yearsRemaining);
+            // Installment k (1..m) stays invested for (m - k + 1) / 12 years
+            for (let k = 1; k <= m; k++) {
+                const yearsLeft = (m - k + 1) / 12;
+                maturityAtM += deposit * Math.pow(1 + rate / freq, freq * yearsLeft);
             }
         }
 
-        const interestEarned = Math.max(0, projectedValue - cumulativeInvested);
+        const cumulativeInterest = Math.max(0, maturityAtM - cumulativeInvested);
 
         schedule.push({
-            month,
+            month: m,
             deposit,
             cumulativeInvested,
-            interestEarned,
-            projectedValue,
+            cumulativeInterest,
+            maturityValue: maturityAtM,
         });
     }
 
     const finalRow = schedule[schedule.length - 1] || {
         cumulativeInvested: 0,
-        interestEarned: 0,
-        projectedValue: 0,
+        cumulativeInterest: 0,
+        maturityValue: 0,
     };
 
     return {
         invested: finalRow.cumulativeInvested,
-        interest: finalRow.interestEarned,
-        maturity: finalRow.projectedValue,
+        interest: finalRow.cumulativeInterest,
+        maturity: finalRow.maturityValue,
         schedule,
     };
 }
@@ -190,12 +187,13 @@ document.addEventListener("DOMContentLoaded", () => {
     //  =============== ID-GEM : 05-12-22 ===============
 
     // Inputs & Sliders
-    const depositInput = document.getElementById("monthlyDeposit");
-    const depositRange = document.getElementById("monthlyDepositRange");
+    const monthlyInput = document.getElementById("rdMonthly");
+    const monthlyRange = document.getElementById("rdMonthlyRange");
     const rateInput = document.getElementById("rdRate");
     const rateRange = document.getElementById("rdRateRange");
     const tenureInput = document.getElementById("rdTenure");
     const tenureRange = document.getElementById("rdTenureRange");
+    const freqSelect = document.getElementById("rdCompounding");
     const unitButtons = document.querySelectorAll(".unit-btn");
     const tenureMinLabel = document.getElementById("tenureMinLabel");
     const tenureMaxLabel = document.getElementById("tenureMaxLabel");
@@ -203,6 +201,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // Outputs
     const maturityValueEl = document.getElementById("maturityValue");
     const tenureSummaryEl = document.getElementById("tenureSummary");
+    const freqSummaryEl = document.getElementById("freqSummary");
     const summaryInvestedEl = document.getElementById("summaryInvested");
     const summaryInterestEl = document.getElementById("summaryInterest");
     const summaryMaturityEl = document.getElementById("summaryMaturity");
@@ -227,8 +226,9 @@ document.addEventListener("DOMContentLoaded", () => {
     const barInterestVal = document.getElementById("barInterestVal");
 
     const maturityLine = document.getElementById("maturityLine");
-    const investedLine = document.getElementById("investedLine");
+    const principalLine = document.getElementById("principalLine");
     const interestLine = document.getElementById("interestLine");
+    const graphStartLabel = document.getElementById("graphStartLabel");
     const graphMaxLabel = document.getElementById("graphMaxLabel");
     const graphEndLabel = document.getElementById("graphEndLabel");
 
@@ -239,7 +239,7 @@ document.addEventListener("DOMContentLoaded", () => {
     let tenureUnit = "years";
     let activeChart = "donut";
     let currentSchedule = [];
-    let activeBankId = null;    //  =============== ID-GEM : 05-12-22 ===============
+    let activeBankId = null;        //  =============== ID-GEM : 05-12-22 ===============
     const CIRCUMFERENCE = 2 * Math.PI * 54;
 
     //  =============== ID-GEM : 05-12-22 ===============
@@ -375,7 +375,7 @@ document.addEventListener("DOMContentLoaded", () => {
         barPrincipalVal.textContent = formatINR(invested);
         barInterestVal.textContent = formatINR(interest);
 
-        // 3. Combined Monthly Graph with X (Time) and Y (Amount) bounds
+        // 3. Combined Graph with X (Time) and Y (Amount) bounds
         const plotLeft = 26;
         const plotRight = 254;
         const plotTop = 10;
@@ -387,7 +387,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const maxVal = Math.max(
             1,
             ...schedule.map((row) =>
-                Math.max(row.projectedValue, row.cumulativeInvested, row.interestEarned)
+                Math.max(row.maturityValue, row.cumulativeInvested, row.cumulativeInterest)
             )
         );
 
@@ -397,7 +397,7 @@ document.addEventListener("DOMContentLoaded", () => {
         };
 
         const matPts = [];
-        const invPts = [];
+        const priPts = [];
         const intPts = [];
 
         schedule.forEach((row, idx) => {
@@ -406,15 +406,16 @@ document.addEventListener("DOMContentLoaded", () => {
                     ? ((plotLeft + plotRight) / 2).toFixed(1)
                     : (plotLeft + (idx / (totalPts - 1)) * plotWidth).toFixed(1);
 
-            matPts.push(`${x},${toY(row.projectedValue)}`);
-            invPts.push(`${x},${toY(row.cumulativeInvested)}`);
-            intPts.push(`${x},${toY(row.interestEarned)}`);
+            matPts.push(`${x},${toY(row.maturityValue)}`);
+            priPts.push(`${x},${toY(row.cumulativeInvested)}`);
+            intPts.push(`${x},${toY(row.cumulativeInterest)}`);
         });
 
         maturityLine.setAttribute("points", matPts.join(" "));
-        investedLine.setAttribute("points", invPts.join(" "));
+        principalLine.setAttribute("points", priPts.join(" "));
         interestLine.setAttribute("points", intPts.join(" "));
 
+        if (graphStartLabel) graphStartLabel.textContent = "Month 1 (Time)";
         if (graphMaxLabel) graphMaxLabel.textContent = `Peak: ${formatINR(maxVal)}`;
         graphEndLabel.textContent = `Month ${schedule.length} (Time)`;
     }
@@ -427,33 +428,35 @@ document.addEventListener("DOMContentLoaded", () => {
           <td>Month ${row.month}</td>
           <td>${formatINR(row.deposit)}</td>
           <td>${formatINR(row.cumulativeInvested)}</td>
-          <td>${formatINR(row.interestEarned)}</td>
-          <td>${formatINR(row.projectedValue)}</td>
+          <td>${formatINR(row.cumulativeInterest)}</td>
+          <td>${formatINR(row.maturityValue)}</td>
         </tr>`
             )
             .join("");
     }
 
     function recalculate() {
-        const monthlyDeposit = parseAmount(depositInput.value);
+        const monthlyDeposit = parseAmount(monthlyInput.value);
         const annualRate = parseFloat(rateInput.value) || 0;
         const rawTenure = parseFloat(tenureInput.value) || 1;
         const tenureMonths =
             tenureUnit === "years"
                 ? Math.min(120, Math.max(1, Math.round(rawTenure * 12)))
                 : Math.min(120, Math.max(1, Math.round(rawTenure)));
+        const compoundsPerYear = Number(freqSelect.value) || 4;
 
         const result = calculateRdSchedule({
             monthlyDeposit,
             annualRate,
             tenureMonths,
+            compoundsPerYear,
         });
 
         currentSchedule = result.schedule;
 
         maturityValueEl.textContent = formatINR(result.maturity);
         tenureSummaryEl.textContent = `${tenureMonths} ${tenureMonths === 1 ? "month" : "months"}`;
-        freqSummaryEl.textContent = freqLabels[compoundsPerYear] || "Quarterly";    //  =============== ID-GEM : 05-12-22 ===============
+        freqSummaryEl.textContent = freqLabels[compoundsPerYear] || "Quarterly";
         summaryInvestedEl.textContent = formatINR(result.invested);
         summaryInterestEl.textContent = formatINR(result.interest);
         summaryMaturityEl.textContent = formatINR(result.maturity);
@@ -463,22 +466,22 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     // Monthly Deposit with Indian Comma Formatting
-    depositInput.addEventListener("input", () => {
-        const val = Math.min(10000000, parseAmount(depositInput.value));
-        depositInput.value = val > 0 ? formatCommas(val) : "";
-        depositRange.value = Math.min(1000000, Math.max(500, val));
+    monthlyInput.addEventListener("input", () => {
+        const val = Math.min(100000000, parseAmount(monthlyInput.value));
+        monthlyInput.value = val > 0 ? formatCommas(val) : "";
+        monthlyRange.value = Math.min(1000000, Math.max(500, val));
         recalculate();
     });
 
-    depositInput.addEventListener("blur", () => {
-        const val = Math.max(500, parseAmount(depositInput.value));
-        depositInput.value = formatCommas(val);
+    monthlyInput.addEventListener("blur", () => {
+        const val = Math.max(500, parseAmount(monthlyInput.value));
+        monthlyInput.value = formatCommas(val);
         recalculate();
     });
 
-    depositRange.addEventListener("input", () => {
-        const val = Number(depositRange.value);
-        depositInput.value = formatCommas(val);
+    monthlyRange.addEventListener("input", () => {
+        const val = Number(monthlyRange.value);
+        monthlyInput.value = formatCommas(val);
         recalculate();
     });
 
@@ -495,7 +498,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     bindPair(rateInput, rateRange);
     bindPair(tenureInput, tenureRange);
-    freqSelect.addEventListener("change", recalculate); //  =============== ID-GEM : 05-12-22 ===============
+    freqSelect.addEventListener("change", recalculate);
 
     // Chart Switcher
     chartButtons.forEach((btn) => {
@@ -548,14 +551,15 @@ document.addEventListener("DOMContentLoaded", () => {
         tenureUnit = "years";
         unitButtons.forEach((b) => b.classList.toggle("active", b.dataset.unit === "years"));
 
-        depositInput.value = "5,000";
-        depositRange.value = "5000";
-        rateInput.value = "6.8";
-        rateRange.value = "6.8";
+        monthlyInput.value = "10,000";
+        monthlyRange.value = "10000";
+        rateInput.value = "6.50";
+        rateRange.value = "6.50";
         tenureInput.max = "10";
         tenureRange.max = "10";
-        tenureInput.value = "3";
-        tenureRange.value = "3";
+        tenureInput.value = "5";
+        tenureRange.value = "5";
+        freqSelect.value = "4";
         tenureMinLabel.textContent = "1 Yr";
         tenureMaxLabel.textContent = "10 Yrs";
 
@@ -566,13 +570,13 @@ document.addEventListener("DOMContentLoaded", () => {
     downloadCsvBtn.addEventListener("click", () => {
         if (!currentSchedule.length) return;
 
-        const headers = ["Month", "Monthly Deposit (INR)", "Cumulative Invested (INR)", "Interest Earned (INR)", "Projected Value (INR)"];
+        const headers = ["Month", "Monthly Deposit (INR)", "Cumulative Invested (INR)", "Cumulative Interest (INR)", "Maturity Value (INR)"];
         const rows = currentSchedule.map((r) => [
             r.month,
             Math.round(r.deposit),
             Math.round(r.cumulativeInvested),
-            Math.round(r.interestEarned),
-            Math.round(r.projectedValue),
+            Math.round(r.cumulativeInterest),
+            Math.round(r.maturityValue),
         ]);
 
         const csvContent = [headers, ...rows].map((row) => row.join(",")).join("\n");
@@ -588,7 +592,8 @@ document.addEventListener("DOMContentLoaded", () => {
         URL.revokeObjectURL(url);
     });
 
-    initBankSelector(); //  =============== ID-GEM : 05-12-22 ===============
+    //  =============== ID-GEM : 05-12-22 ===============
+    initBankSelector();
     recalculate();
 });
 //  =============== ID-GEM : 04-12-07 ===============
