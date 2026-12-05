@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en-IN">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="FinanceCalc Blog: Guides on how to use EMI, FD, RD, PPF, SIP, GST, Income Tax, Compound Interest, Simple Interest, and Percentage calculators in daily life.">
+  <meta name="theme-color" content="#102a43">
+  <title>Blog &amp; Calculator Guides – FinanceCalc</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/calculator.css">
+</head>
+
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="container nav-wrap">
+      <a class="brand" href="index.html"><span class="brand-icon">₹</span>Finance<span>Calc</span></a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
+      <nav id="mainNav">
+        <a href="index.html">Home</a>
+        <a href="index.html#calculators">Calculators</a>
+        <a href="blog.html" class="active">Blog</a>
+        <a href="index.html#about">About</a>
+        <a href="index.html#faq">FAQs</a>
+      </nav>
+      <a class="nav-cta" href="index.html#calculators">All tools →</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Page Header & Breadcrumb -->
+    <section class="calc-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a> <span>/</span>
+          <span>Blog</span>
+        </nav>
+        <div class="calc-title-row">
+          <div>
+            <span class="badge-pill">GUIDES &amp; ARTICLES</span>
+            <h1>Calculator Blog</h1>
+            <p class="sub">How each FinanceCalc tool works, step-by-step usage tips, and how everyday calculations help you plan better.</p>
+          </div>
+          <a class="plain-link" href="index.html#calculators">← Back to calculators</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reader View (Shown when user clicks "Read guide") -->
+    <section class="section" id="articleReaderSection" hidden style="padding-bottom:0;">
+      <div class="container">
+        <article class="calc-panel" id="articleReader" style="display:grid;gap:20px;">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;">
+            <span class="badge-pill" id="readerBadge">CALCULATOR</span>
+            <button type="button" class="btn-reset" id="closeArticleBtn">← Back to all posts</button>
+          </div>
+
+          <div>
+            <h2 id="readerTitle" style="font:700 24px/1.25 Manrope,sans-serif;color:var(--navy);margin:0 0 8px;"></h2>
+            <p class="sub" id="readerMeta" style="margin:0;font-size:12.5px;"></p>
+          </div>
+
+          <p class="sub" id="readerSummary" style="font-size:14px;color:var(--navy);"></p>
+
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;">
+            <div style="padding:16px;border-radius:12px;background:#f8fbff;border:1px solid var(--border);">
+              <strong style="display:block;font:700 14px Manrope,sans-serif;color:var(--navy);margin-bottom:8px;">How to use this calculator</strong>
+              <ol id="readerHowToUse" style="margin:0;padding-left:18px;color:var(--muted);font-size:13px;line-height:1.75;"></ol>
+            </div>
+
+            <div style="padding:16px;border-radius:12px;background:#f8fbff;border:1px solid var(--border);">
+              <strong style="display:block;font:700 14px Manrope,sans-serif;color:var(--navy);margin-bottom:8px;">How it helps in your life</strong>
+              <ul id="readerLifeBenefits" style="margin:0;padding-left:18px;color:var(--muted);font-size:13px;line-height:1.75;"></ul
+            </div>
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding-top:4px;">
+            <a id="readerCalcLink" href="index.html#calculators" class="btn primary">Open Calculator →</a>
+            <span class="sub" style="margin:0;font-size:12px;">Tip: Edit <code>js/blog.js</code> anytime to expand or publish your full post.</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Filter Controls + Blog Grid -->
+    <section class="section">
+      <div class="container">
+        <div class="schedule-head" style="margin-bottom:24px;gap:16px;">
+          <div>
+            <p class="eyebrow">ALL CALCULATOR POSTS</p>
+            <h2>Guides by calculator</h2>
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+            <div class="input-box" style="min-width:220px;justify-content:flex-start;">
+              <input type="search" id="blogSearch" placeholder="Search posts or calculators..." aria-label="Search blog posts"
+                style="width:100%;text-align:left;font-weight:600;">
+            </div>
+          </div>
+        </div>
+
+        <!-- Category Filter Buttons -->
+        <div class="unit-toggle" id="blogFilterGroup" role="group" aria-label="Filter blog posts by category"
+          style="flex-wrap:wrap;gap:6px;margin-bottom:24px;width:fit-content;">
+          <button type="button" class="unit-btn active" data-filter="all">All Posts</button>
+          <button type="button" class="unit-btn" data-filter="Loans">Loans</button>
+          <button type="button" class="unit-btn" data-filter="Savings">Savings</button>
+          <button type="button" class="unit-btn" data-filter="Investments">Investments</button>
+          <button type="button" class="unit-btn" data-filter="Tax">Tax</button>
+          <button type="button" class="unit-btn" data-filter="General">General</button>
+        </div>
+
+        <!-- Posts Grid -->
+        <div id="blogGrid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:20px;"></div>
+        <p id="blogEmptyState" class="sub" hidden style="margin-top:16px;">No matching blog posts found. Try clearing your search or filter.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-grid">
+      <div>
+        <a class="brand footer-brand" href="index.html"><span class="brand-icon">₹</span>Finance<span>Calc</span></a>
+        <p>Simple financial calculators for everyday decisions in India.</p>
+      </div>
+      <div>
+        <h4>Calculators</h4>
+        <a href="calculators/emi.html">EMI Calculator</a>
+        <a href="calculators/fd.html">FD Calculator</a>
+        <a href="calculators/rd.html">RD Calculator</a>
+        <a href="calculators/ppf.html">PPF Calculator</a>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <a href="blog.html">Blog</a>
+        <a href="index.html#about">About</a>
+        <a href="index.html#faq">FAQs</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <div>
+        <h4>Information</h4>
+        <a href="privacy-policy.html">Privacy policy</a>
+        <a href="disclaimer.html">Disclaimer</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© <span id="currentYear"></span> FinanceCalc. All rights reserved.</span>
+      <span>Made for clearer financial calculations in India.</span>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/blog.js"></script>
+</body>
+
+</html>
