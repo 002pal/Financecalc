@@ -57,13 +57,13 @@
                 <div class="calc-panel" style="display:grid;gap:14px;">
                     <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
                         <div>
-                            <p class="eyebrow" style="margin:0 0 2px;">INDIAN BANK RD RATES (GENERAL &amp; SENIOR
-                                CITIZEN)</p>
+                            <h1 class="eyebrow" style="margin:0 0 4px;">INDIAN BANK RD RATES (GENERAL &amp; SENIOR
+                                CITIZEN)</h1>
                             <h2 style="font:700 17px Manrope,sans-serif;color:var(--navy);margin:0;">Select a bank to
                                 view RD interest rates</h2>
                         </div>
                         <span class="sub" style="margin:0;font-size:12px;">Click any bank name to open its rate dropdown
-                            · Edit values in <code>js/rd.js</code></span>
+                            ·</span>
                     </div>
 
                     <!-- Bank Selector Pills -->
@@ -166,6 +166,22 @@
                             <span id="tenureMaxLabel">10 Yrs</span>
                         </div>
                     </div>
+
+                    <!-- Compounding Frequency -->
+                    <div class="input-group">
+                        <div class="label-row">
+                            <label for="rdCompounding">Compounding frequency</label>
+                            <div class="input-box">
+                                <select id="rdCompounding" aria-label="Compounding frequency"
+                                    style="width:100%;border:0;background:transparent;outline:none;font:700 12px Manrope,sans-serif;color:var(--navy);cursor:pointer;">
+                                    <option value="4" selected>Quarterly (Standard)</option>
+                                    <option value="12">Monthly</option>
+                                    <option value="2">Half-Yearly</option>
+                                    <option value="1">Yearly</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
                 </div>
 
                 <!-- Right Card: Instant Results & Donut / Bar / Graph -->
@@ -183,7 +199,7 @@
                     </div>
 
                     <p class="result-note">Estimated maturity after <strong id="tenureSummary">36 months</strong>
-                        (quarterly compounding)</p>
+                        (<span id="freqSummary">Quarterly</span> compounding)</p>
 
                     <div class="chart-wrap">
                         <!-- View 1: Donut Chart -->
@@ -239,7 +255,7 @@
                                     </svg>
                                 </div>
                                 <div class="graph-axis">
-                                    <span>Month 1 (Time)</span>
+                                    <span id="graphStartLabel">Month 1 (Time)</span>
                                     <span id="graphMaxLabel">Peak ₹</span>
                                     <span id="graphEndLabel">Month 36 (Time)</span>
                                 </div>
@@ -323,10 +339,10 @@
             </div>
             <div>
                 <h4>Calculators</h4>
-                <a href="../calculator/emi.html">EMI Calculator</a>
-                <a href="../calculator/fd.html">FD Calculator</a>
-                <a href="../calculator/rd.html">RD Calculator</a>
-                <a href="../calculator/ppf.html">PPF Calculator</a>
+                <a href="../calculators/emi.html">EMI Calculator</a>
+                <a href="../calculators/fd.html">FD Calculator</a>
+                <a href="../calculators/rd.html">RD Calculator</a>
+                <a href="../calculators/ppf.html">PPF Calculator</a>
             </div>
             <div>
                 <h4>Explore</h4>
