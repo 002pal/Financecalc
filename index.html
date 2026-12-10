@@ -8,13 +8,23 @@
   <meta name="theme-color" content="#102a43">
   <title>FinanceCalc – Free Financial Calculators</title>
   <link rel="stylesheet" href="css/style.css">
+  <!-- everything default and using `weight: 100` -->
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined&icon_names=home,palette,settings&display=block">
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:FILL,ROND@0..1,100&icon_names=home,palette,settings&display=block">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+
 </head>
 
 <body>
   <!-- header -->
   <header class="header">
     <div class="container nav-wrap">
-      <a class="brand" href="#home"><span class="brand-icon">₹</span>Finance<span>Calc</span></a>
+      <a class="brand" href="#home">
+        <span class="brand-icon">
+          <span class="material-symbols-outlined">currency_rupee</span></span>Finance<span>Calc</span>
+      </a>
       <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
       <nav id="mainNav">
         <a href="#home">Home</a>
@@ -56,7 +66,6 @@
     </section>
 
     <!-- calculators -->
-    <sect    <!-- calculators -->
     <section class="section" id="calculators">
       <div class="container">
         <div class="section-head">
@@ -82,7 +91,7 @@
 
           <!-- EMI Calculator Card -->
           <a class="calc-card" href="calculator/emi.html" data-category="loans" data-name="emi loan">
-            <span class="symbol orange">＋</span>
+            <span class="symbol orange"><span class="material-symbols-outlined">add</span></span>
             <small>LOANS</small>
             <h3>EMI Calculator</h3>
             <p>Estimate monthly loan instalments, total interest and repayment amount.</p><b>Calculate EMI →</b>
@@ -91,7 +100,7 @@
           <!-- ========== ID-GEM : 05-12-26 ========= -->
           <!-- Home Loan Calculator Card -->
           <a class="calc-card" href="calculator/home-loan.html" data-category="loans" data-name="home loan">
-            <span class="symbol blue">⌂</span>
+            <span class="symbol blue"><span class="material-symbols-outlined">home</span></span>
             <small>LOANS</small>
             <h3>Home Loan Calculator</h3>
             <p>Calculate monthly home loan EMI, total interest payable, and compare Indian bank housing loan rates.</p>
@@ -101,7 +110,7 @@
 
           <!-- Car Loan Calculator Card -->
           <a class="calc-card" href="calculator/car-loan.html" data-category="loans" data-name="car loan">
-            <span class="badge-pill">LOANS</span>
+            <span class="symbol red"><span class="material-symbols-outlined">garage_money</span></span>
             <small>LOANS</small>
             <h3>Car Loan Calculator</h3>
             <p>Estimate monthly car loan EMI, interest cost, and check auto loan rates across major Indian banks.</p>
@@ -111,57 +120,67 @@
           <!-- ========== ID-GEM : 05-12-26 ========= -->
 
           <!-- FD Calculator Card -->
-          <a class="calc-card" href="calculator/fd.html" data-category="savings" data-name="fd fixed deposit"><span
-              class="symbol green">▣</span><small>SAVINGS</small>
+          <a class="calc-card" href="calculator/fd.html" data-category="savings" data-name="fd fixed deposit">
+            <span class="symbol green"><span class="material-symbols-outlined">density_small</span></span>
+            <small>SAVINGS</small>
             <h3>FD Calculator</h3>
             <p>Estimate fixed deposit maturity value and interest earned.</p><b>Calculate FD →</b>
           </a>
 
           <!-- RD Calculator Card -->
-          <a class="calc-card" href="calculator/rd.html" data-category="savings" data-name="rd recurring deposit"><span
-              class="symbol purple">▤</span><small>SAVINGS</small>
+          <a class="calc-card" href="calculator/rd.html" data-category="savings" data-name="rd recurring deposit">
+            <span class="symbol purple"><span class="material-symbols-outlined">restart_alt</span></span>
+            <small>SAVINGS</small>
             <h3>RD Calculator</h3>
             <p>Estimate how regular monthly deposits may grow over time.</p><b>Calculate RD →</b>
           </a>
 
           <!-- PPF Calculator Card -->
-          <a class="calc-card" href="calculator/ppf.html" data-category="savings" data-name="ppf provident fund"><span
-              class="symbol orange">◷</span><small>SAVINGS</small>
+          <a class="calc-card" href="calculator/ppf.html" data-category="savings" data-name="ppf provident fund">
+            <span class="symbol orange"><span class="material-symbols-outlined">clock_loader_20</span></span>
+            <small>SAVINGS</small>
             <h3>PPF Calculator</h3>
             <p>Project your Public Provident Fund balance over time.</p><b>Calculate PPF →</b>
           </a>
 
           <!-- SIP Calculator Card -->
           <a class="calc-card" href="calculator/sip.html" data-category="investments"
-            data-name="sip systematic investment plan"><span class="symbol teal">↗</span><small>INVESTMENTS</small>
+            data-name="sip systematic investment plan">
+            <span class="symbol teal"><span class="material-symbols-outlined">north_east</span></span>
+            <small>INVESTMENTS</small>
             <h3>SIP Calculator</h3>
             <p>Explore an estimated future value for monthly investments.</p><b>Calculate SIP →</b>
           </a>
 
           <!-- GST Calculator Card -->
-          <a class="calc-card" href="calculator/gst.html" data-category="tax" data-name="gst goods services tax"><span
-              class="symbol pink">%</span><small>TAX</small>
+          <a class="calc-card" href="calculator/gst.html" data-category="tax" data-name="gst goods services tax">
+            <span class="symbol pink">%</span>
+            <small>TAX</small>
             <h3>GST Calculator</h3>
             <p>Add or remove GST and understand the tax component of a price.</p><b>Calculate GST →</b>
           </a>
 
           <!-- Income-Tax Calculator Card -->
-          <a class="calc-card" href="calculator/income-tax.html" data-category="tax" data-name="income tax salary"><span
-              class="symbol blue">₹</span><small>TAX</small>
+          <a class="calc-card" href="calculator/income-tax.html" data-category="tax" data-name="income tax salary">
+            <span class="symbol blue"><span class="material-symbols-outlined">currency_rupee</span></span>
+            <small>TAX</small>
             <h3>Income Tax Calculator</h3>
             <p>Estimate income tax using applicable Indian tax rules.</p><b>Calculate tax →</b>
           </a>
 
           <!-- Compound Calculator Card -->
           <a class="calc-card" href="calculator/compound.html" data-category="investments"
-            data-name="compound interest"><span class="symbol green">∑</span><small>INVESTMENTS</small>
+            data-name="compound interest">
+            <span class="symbol green"><span class="material-symbols-outlined">functions</span></span>
+            <small>INVESTMENTS</small>
             <h3>Compound Interest</h3>
             <p>See how interest may accumulate on principal and interest.</p><b>Calculate interest →</b>
           </a>
 
           <!-- Percentage Calculator Card -->
-          <a class="calc-card" href="calculator/percentage.html" data-category="general"
-            data-name="percentage percent"><span class="symbol purple">％</span><small>GENERAL</small>
+          <a class="calc-card" href="calculator/percentage.html" data-category="general" data-name="percentage percent">
+            <span class="symbol purple"><span class="material-symbols-outlined">percent</span></span>
+            <small>GENERAL</small>
             <h3>Percentage Calculator</h3>
             <p>Calculate percentages, proportions and percentage changes.</p><b>Calculate percentage →</b>
           </a>
@@ -188,12 +207,21 @@
         </div>
         <div class="toolkit">
           <p class="eyebrow">YOUR FINANCIAL TOOLKIT</p>
-          <div class="tool-row"><b>₹</b><span><strong>Plan your borrowing</strong><small>Understand loan
-                repayments</small></span>↗</div>
-          <div class="tool-row"><b>▣</b><span><strong>Grow your savings</strong><small>Explore deposit
-                projections</small></span>↗</div>
-          <div class="tool-row"><b>⌁</b><span><strong>Review investments</strong><small>Compare possible
-                outcomes</small></span>↗</div>
+          <div class="tool-row">
+            <b>
+              <span class="material-symbols-outlined">currency_rupee</span>
+            </b>
+            <span><strong>Plan your borrowing</strong><small>Understand loan repayments</small></span>↗</div>
+          <div class="tool-row">
+            <b>
+              <span class="material-symbols-outlined">waterfall_chart</span>
+            </b>
+            <span><strong>Grow your savings</strong><small>Explore deposit projections</small></span>↗</div>
+          <div class="tool-row">
+            <b>
+              <span class="material-symbols-outlined">trending_up</span>
+            </b>
+            <span><strong>Review investments</strong><small>Compare possible outcomes</small></span>↗</div>
           <p class="disclaimer">Illustrative tools to support your understanding. Results depend on the inputs and
             assumptions used.</p>
         </div>
@@ -242,7 +270,11 @@
   <!-- footer -->
   <footer>
     <div class="container footer-grid">
-      <div><a class="brand footer-brand" href="#home"><span class="brand-icon">₹</span>Finance<span>Calc</span></a>
+      <div>
+        <a class="brand footer-brand" href="#home">
+          <span class="brand-icon">
+            <span class="material-symbols-outlined">currency_rupee</span></span>Finance<span>Calc</span>
+        </a>
         <p>Simple financial calculators for everyday decisions in India.</p>
       </div>
       <div>
@@ -262,7 +294,7 @@
       <div>
         <h4>Information</h4>
         <a href="privacy-policy.html">Privacy policy</a>
-        <a href="../disclaimer.html">Disclaimer</a>
+        <a href="../FinanceCalc/disclaimer.html">Disclaimer</a>
       </div>
     </div>
     <div class="container footer-bottom">
