@@ -1,1 +1,24 @@
-
+[
+    {
+        "id": "blog-1733850001",
+        "title": "How RD Interest Is Calculated in Indian Banks",
+        "slug": "how-rd-interest-is-calculated-indian-banks",
+        "category": "Savings",
+        "author": "FinanceCalc Editorial",
+        "date": "2026-12-10",
+        "status": "published",
+        "excerpt": "Understand quarterly compounding on Recurring Deposits and how monthly instalments grow over 1 to 10 years.",
+        "content": "Recurring Deposits (RDs) allow you to invest a fixed amount every month while earning guaranteed interest.\n\nIn India, most scheduled commercial banks compound RD interest quarterly. Each monthly instalment earns interest for the remaining quarters until maturity.\n\nUse our RD Calculator to compare General and Senior Citizen slab rates across major banks before opening your deposit."
+    },
+    {
+        "id": "blog-1733850002",
+        "title": "Home Loan vs Car Loan: Key Differences in Tenure & Interest",
+        "slug": "home-loan-vs-car-loan-differences",
+        "category": "Loans",
+        "author": "FinanceCalc Editorial",
+        "date": "2026-12-08",
+        "status": "published",
+        "excerpt": "Compare typical repayment tenures, interest structures, and prepayment rules for housing and auto loans in India.",
+        "content": "While both Home Loans and Car Loans use reducing-balance EMI calculations, their tenures and interest structures differ significantly.\n\nHome loans typically run up to 20–30 years with floating rates linked to external benchmarks like the RBI Repo Rate. Car loans usually span 1 to 7 years and often carry fixed interest rates."
+    }
+]
