@@ -10,15 +10,15 @@ The EMI amount shown in the decorative hero illustration is sample UI text, not 
 # [Financecalc]
 
 **Status:** Reserved / Private  
-**Domain:** `[fincecalc.com]`
+**Domain:** `[fincecalc.in]`
 
 ## Notice of Reservation
 
-Please be advised that the website name **[FinanceCalc]** and the domain name **`[fincecalc.com]`** are officially reserved by the owner. 
+Please be advised that the website name **[FinanceCalc]** and the domain name **`[fincecalc.in]`** are officially reserved by the owner. 
 
 ### Terms of Use & Restrictions
 * **No Public Access:** This domain and its associated web properties are not currently active for public use or general access.
-* **Name & Brand Protection:** Unauthorized use, reproduction, or impersonation of the **[FinanceCalc]** name, branding, or **`[fincecalc.com]`** domain is strictly prohibited.
+* **Name & Brand Protection:** Unauthorized use, reproduction, or impersonation of the **[FinanceCalc]** name, branding, or **`[fincecalc.in]`** domain is strictly prohibited.
 * **Repository Purpose:** This repository exists solely as a placeholder to reserve the project namespace and document ownership.
 
 ## Contact
