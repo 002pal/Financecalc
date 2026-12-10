@@ -1,0 +1,363 @@
+<!--  =============== ID-GEM : 10-12-30  ===============  -->
+<!doctype html>
+<html lang="en-IN">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description"
+        content="Free EPF Calculator for India. Estimate your Employees' Provident Fund maturity corpus, employee & employer contributions, and yearly interest schedule.">
+    <meta name="theme-color" content="#102a43">
+    <title>EPF Calculator – FinanceCalc</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/calculator.css">
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container nav-wrap">
+            <a class="brand" href="../index.html"><span class="brand-icon">₹</span>Finance<span>Calc</span></a>
+            <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
+            <nav id="mainNav">
+                <a href="../index.html">Home</a>
+                <a href="../index.html#calculators">Calculators</a>
+                <a href="../blog.html">Blog</a>
+                <a href="../index.html#about">About</a>
+                <a href="../index.html#faq">FAQs</a>
+            </nav>
+            <a class="nav-cta" href="../index.html#calculators">All tools →</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- Page Header & Breadcrumb -->
+        <section class="calc-hero">
+            <div class="container">
+                <nav class="breadcrumb" aria-label="Breadcrumb">
+                    <a href="../index.html">Home</a> <span>/</span>
+                    <a href="../index.html#calculators">Calculators</a> <span>/</span>
+                    <span>EPF Calculator</span>
+                </nav>
+                <div class="calc-title-row">
+                    <div>
+                        <span class="badge-pill">SAVINGS</span>
+                        <h1>EPF Calculator</h1>
+                        <p class="sub">Project your Employees' Provident Fund (EPF) retirement corpus with monthly
+                            running-balance interest, annual salary hike, and employer EPF share.</p>
+                    </div>
+                    <a class="plain-link" href="../index.html#calculators">← Back to all calculators</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Interactive Calculator -->
+        <section class="calc-workspace">
+            <div class="container calc-grid">
+
+                <!-- Left Card: User Inputs -->
+                <div class="calc-panel">
+                    <div class="panel-head">
+                        <h2>EPF contribution details</h2>
+                        <button type="button" class="btn-reset" id="resetBtn">Reset</button>
+                    </div>
+
+                    <!-- Monthly Basic + DA -->
+                    <div class="input-group">
+                        <div class="label-row">
+                            <label for="basicSalary">Monthly Basic + DA</label>
+                            <div class="input-box">
+                                <span>₹</span>
+                                <input type="text" inputmode="numeric" id="basicSalary" value="40,000"
+                                    aria-label="Monthly basic salary plus DA">
+                            </div>
+                        </div>
+                        <input type="range" id="basicSalaryRange" min="5000" max="500000" step="1000" value="40000">
+                        <div class="range-limits"><span>₹5,000</span><span>₹5,00,000</span></div>
+                    </div>
+
+                    <!-- Current Age & Retirement Age -->
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+                        <div class="input-group" style="margin:0;">
+                            <div class="label-row">
+                                <label for="currentAge">Current age</label>
+                                <div class="input-box compact">
+                                    <input type="number" id="currentAge" min="18" max="59" step="1" value="28">
+                                    <span>Yr</span>
+                                </div>
+                            </div>
+                            <input type="range" id="currentAgeRange" min="18" max="59" step="1" value="28">
+                        </div>
+
+                        <div class="input-group" style="margin:0;">
+                            <div class="label-row">
+                                <label for="retirementAge">Retirement age</label>
+                                <div class="input-box compact">
+                                    <input type="number" id="retirementAge" min="25" max="65" step="1" value="58">
+                                    <span>Yr</span>
+                                </div>
+                            </div>
+                            <input type="range" id="retirementAgeRange" min="25" max="65" step="1" value="58">
+                        </div>
+                    </div>
+
+                    <!-- Existing EPF Balance -->
+                    <div class="input-group">
+                        <div class="label-row">
+                            <label for="existingBalance">Existing EPF balance</label>
+                            <div class="input-box">
+                                <span>₹</span>
+                                <input type="text" inputmode="numeric" id="existingBalance" value="1,00,000"
+                                    aria-label="Existing EPF balance">
+                            </div>
+                        </div>
+                        <input type="range" id="existingBalanceRange" min="0" max="10000000" step="10000"
+                            value="100000">
+                        <div class="range-limits"><span>₹0</span><span>₹1,00,00,000</span></div>
+                    </div>
+
+                    <!-- Employee Contribution % & Annual Salary Hike % -->
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+                        <div class="input-group" style="margin:0;">
+                            <div class="label-row">
+                                <label for="employeeContribPct">Your EPF %</label>
+                                <div class="input-box compact">
+                                    <input type="number" id="employeeContribPct" min="12" max="100" step="1" value="12">
+                                    <span>%</span>
+                                </div>
+                            </div>
+                            <input type="range" id="employeeContribPctRange" min="12" max="50" step="1" value="12">
+                        </div>
+
+                        <div class="input-group" style="margin:0;">
+                            <div class="label-row">
+                                <label for="annualIncrement">Annual hike</label>
+                                <div class="input-box compact">
+                                    <input type="number" id="annualIncrement" min="0" max="25" step="0.5" value="5">
+                                    <span>%</span>
+                                </div>
+                            </div>
+                            <input type="range" id="annualIncrementRange" min="0" max="25" step="0.5" value="5">
+                        </div>
+                    </div>
+
+                    <!-- EPF Interest Rate (p.a.) -->
+                    <div class="input-group">
+                        <div class="label-row">
+                            <label for="epfRate">EPF interest rate (p.a.)</label>
+                            <div class="input-box">
+                                <input type="number" id="epfRate" min="1" max="15" step="0.05" value="8.25">
+                                <span>%</span>
+                            </div>
+                        </div>
+                        <input type="range" id="epfRateRange" min="5" max="12" step="0.05" value="8.25">
+                        <div class="range-limits"><span>5%</span><span>8.25% (EPFO)</span><span>12%</span></div>
+                    </div>
+
+                    <!-- Employer EPS Cap Rule -->
+                    <div
+                        style="padding:12px 14px;border-radius:10px;background:#f8fbff;border:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:12px;">
+                        <div>
+                            <strong style="display:block;font-size:13px;color:var(--navy);">Cap Employer EPS at ₹15,000
+                                wage ceiling</strong>
+                            <span class="sub" style="margin:2px 0 0;font-size:11.5px;">Standard EPFO rule: max ₹1,250/mo
+                                goes to EPS pension; rest of employer's 12% goes to EPF.</span>
+                        </div>
+                        <input type="checkbox" id="capEpsToggle" checked
+                            style="width:18px;height:18px;accent-color:var(--navy);cursor:pointer;">
+                    </div>
+                </div>
+
+                <!-- Right Card: Instant Results & Switchable Charts -->
+                <div class="calc-panel result-panel">
+                    <div class="result-top-row">
+                        <div>
+                            <p class="eyebrow">ESTIMATED EPF CORPUS AT RETIREMENT</p>
+                            <div class="emi-highlight" id="maturityCorpus">₹0</div>
+                        </div>
+                        <div class="unit-toggle chart-toggle" role="group" aria-label="Visualization style">
+                            <button type="button" class="chart-btn active" data-chart="donut">Donut</button>
+                            <button type="button" class="chart-btn" data-chart="bar">Bar</button>
+                            <button type="button" class="chart-btn" data-chart="graph">Graph</button>
+                        </div>
+                    </div>
+
+                    <p class="result-note">Over <strong id="tenureSummary">30 years</strong> (Age <span
+                            id="ageRangeSummary">28 → 58</span>) · Month 1 EPF credit: <strong
+                            id="monthOneCredit">₹8,350/mo</strong></p>
+
+                    <!-- Visual Container -->
+                    <div class="chart-wrap">
+                        <!-- View 1: Donut Chart -->
+                        <div class="chart-view active" id="viewDonut">
+                            <svg class="donut" viewBox="0 0 140 140" aria-label="Contributions vs Interest donut chart">
+                                <circle class="donut-bg" cx="70" cy="70" r="54"></circle>
+                                <circle class="donut-principal" id="principalArc" cx="70" cy="70" r="54"></circle>
+                                <circle class="donut-interest" id="interestArc" cx="70" cy="70" r="54"></circle>
+                            </svg>
+                        </div>
+
+                        <!-- View 2: Stacked Comparison Bar -->
+                        <div class="chart-view" id="viewBar" hidden>
+                            <div class="bar-chart-box">
+                                <div class="bar-labels">
+                                    <span>Total Deposit (<strong id="barPrincipalPct">35%</strong>)</span>
+                                    <span>Interest Earned (<strong id="barInterestPct">65%</strong>)</span>
+                                </div>
+                                <div class="stacked-bar">
+                                    <div class="bar-seg principal" id="barPrincipalSeg" style="width: 35%"></div>
+                                    <div class="bar-seg interest" id="barInterestSeg" style="width: 65%"></div>
+                                </div>
+                                <div class="bar-values">
+                                    <span id="barPrincipalVal">₹0</span>
+                                    <span id="barInterestVal">₹0</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- View 3: Combined Corpus, Deposit & Interest Graph -->
+                        <div class="chart-view" id="viewGraph" hidden>
+                            <div class="line-graph-box">
+                                <div class="graph-series-legend" aria-label="Graph line legend">
+                                    <span><i class="series-dot emi"></i>Total Corpus</span>
+                                    <span><i class="series-dot principal"></i>Total Deposit</span>
+                                    <span><i class="series-dot interest"></i>Interest</span>
+                                </div>
+                                <div class="graph-plot-wrap">
+                                    <span class="y-axis-tag">₹ (Amount)</span>
+                                    <svg class="line-graph" viewBox="0 0 260 110" preserveAspectRatio="none"
+                                        aria-label="EPF corpus, deposit, and interest growth graph">
+                                        <line x1="24" y1="52" x2="256" y2="52" class="graph-grid-line"></line>
+                                        <line x1="24" y1="8" x2="24" y2="96" class="graph-axis-line"></line>
+                                        <line x1="24" y1="96" x2="256" y2="96" class="graph-axis-line"></line>
+
+                                        <polyline id="corpusLine" fill="none" stroke="#102a43" stroke-width="2.2"
+                                            stroke-linecap="round" stroke-linejoin="round" points=""></polyline>
+                                        <polyline id="depositLine" fill="none" stroke="#2878d0" stroke-width="2.2"
+                                            stroke-linecap="round" stroke-linejoin="round" points=""></polyline>
+                                        <polyline id="interestLine" fill="none" stroke="#20a879" stroke-width="2.2"
+                                            stroke-linecap="round" stroke-linejoin="round" points=""></polyline>
+                                    </svg>
+                                </div>
+                                <div class="graph-axis">
+                                    <span>Year 1 (Time)</span>
+                                    <span id="graphMaxLabel">Peak ₹</span>
+                                    <span id="graphEndLabel">Year 30 (Time)</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Shared Legend -->
+                        <div class="legend" id="chartLegend">
+                            <div class="legend-item">
+                                <span class="dot principal"></span>
+                                <div>
+                                    <small>Total contribution</small>
+                                    <strong id="principalPct">35%</strong>
+                                </div>
+                            </div>
+                            <div class="legend-item">
+                                <span class="dot interest"></span>
+                                <div>
+                                    <small>Total interest earned</small>
+                                    <strong id="interestPct">65%</strong>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Summary Breakdown -->
+                    <div class="breakdown-list">
+                        <div class="breakdown-row">
+                            <span>Your contribution + opening balance</span>
+                            <strong id="summaryEmployee">₹0</strong>
+                        </div>
+                        <div class="breakdown-row">
+                            <span>Employer EPF contribution</span>
+                            <strong id="summaryEmployer">₹0</strong>
+                        </div>
+                        <div class="breakdown-row">
+                            <span>Total interest earned</span>
+                            <strong id="summaryInterest">₹0</strong>
+                        </div>
+                        <div class="breakdown-row total">
+                            <span>Total EPF corpus at retirement</span>
+                            <strong id="summaryTotal">₹0</strong>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Year-by-Year EPF Schedule -->
+        <section class="section schedule-section">
+            <div class="container">
+                <div class="schedule-head">
+                    <div>
+                        <p class="eyebrow">YEARLY COMPOUNDING BREAKDOWN</p>
+                        <h2>Year-by-year EPF growth schedule</h2>
+                    </div>
+                    <button type="button" class="btn primary" id="downloadCsvBtn">Download CSV ↓</button>
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Year (Age)</th>
+                                <th>Monthly Basic+DA</th>
+                                <th>Your Contribution</th>
+                                <th>Employer EPF</th>
+                                <th>Interest Earned</th>
+                                <th>Closing Balance</th>
+                            </tr>
+                        </thead>
+                        <tbody id="scheduleBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-grid">
+            <div>
+                <a class="brand footer-brand" href="../index.html"><span
+                        class="brand-icon">₹</span>Finance<span>Calc</span></a>
+                <p>Simple financial calculators for everyday decisions in India.</p>
+            </div>
+            <div>
+                <h4>Calculators</h4>
+                <a href="emi.html">EMI Calculator</a>
+                <a href="fd.html">FD Calculator</a>
+                <a href="rd.html">RD Calculator</a>
+                <a href="ppf.html">PPF Calculator</a>
+                <a href="epf.html">EPF Calculator</a>
+            </div>
+            <div>
+                <h4>Explore</h4>
+                <a href="../blog.html">Blog</a>
+                <a href="../index.html#about">About</a>
+                <a href="../index.html#faq">FAQs</a>
+                <a href="../contact.html">Contact</a>
+            </div>
+            <div>
+                <h4>Information</h4>
+                <a href="../privacy-policy.html">Privacy policy</a>
+                <a href="../disclaimer.html">Disclaimer</a>
+            </div>
+        </div>
+        <div class="container footer-bottom">
+            <span>© <span id="currentYear"></span> FinanceCalc. All rights reserved.</span>
+            <span>Made for clearer financial calculations in India.</span>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/epf.js"></script>
+</body>
+
+</html>
+<!--  =============== ID-GEM : 10-12-30  ===============  -->
