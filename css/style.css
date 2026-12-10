@@ -504,6 +504,11 @@ input {
     color: #d85d88
 }
 
+.red {
+    background: #ffedf3;
+    color: #f13131
+}
+
 .note {
     text-align: center;
     color: #9aa7b3;
