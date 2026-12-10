@@ -1,4 +1,4 @@
-<!--  =============== ID-GEM : 10-12-27  ===============  -->
+<!--  =============== ID-GEM : 10-12-29  ===============  -->
 <!doctype html>
 <html lang="en-IN">
 
@@ -7,352 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex, nofollow">
     <title>Blog Admin Panel – FinanceCalc</title>
-    <style>
-        :root {
-            --navy: #102a43;
-            --navy-soft: #1e3a5f;
-            --blue: #2878d0;
-            --green: #16805a;
-            --red: #c53030;
-            --bg: #f4f7fb;
-            --card: #ffffff;
-            --border: #dce5f0;
-            --text: #1f2d3d;
-            --muted: #5c6f84;
-        }
-
-        * {
-            box-sizing: border-box;
-        }
-
-        body {
-            margin: 0;
-            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-            background: var(--bg);
-            color: var(--text);
-        }
-
-        /* Login Gate */
-        .login-wrap {
-            min-height: 100vh;
-            display: grid;
-            place-items: center;
-            padding: 20px;
-        }
-
-        .login-card {
-            width: 100%;
-            max-width: 380px;
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: 14px;
-            padding: 28px;
-            box-shadow: 0 10px 30px rgba(16, 42, 67, 0.08);
-        }
-
-        .login-card h1 {
-            margin: 0 0 6px;
-            font-size: 20px;
-            color: var(--navy);
-        }
-
-        .login-card p {
-            margin: 0 0 18px;
-            font-size: 13px;
-            color: var(--muted);
-        }
-
-        /* Top Bar */
-        .topbar {
-            background: var(--navy);
-            color: #fff;
-            padding: 14px 24px;
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: space-between;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .topbar-brand {
-            font-weight: 700;
-            font-size: 17px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .topbar-actions {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            align-items: center;
-        }
-
-        /* Layout */
-        .admin-container {
-            max-width: 1240px;
-            margin: 24px auto;
-            padding: 0 20px 40px;
-            display: grid;
-            grid-template-columns: 1.15fr 0.85fr;
-            gap: 20px;
-            align-items: start;
-        }
-
-        @media (max-width: 960px) {
-            .admin-container {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        .panel {
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: 14px;
-            padding: 20px;
-            box-shadow: 0 4px 16px rgba(16, 42, 67, 0.04);
-        }
-
-        .panel-header {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: space-between;
-            align-items: center;
-            gap: 10px;
-            margin-bottom: 16px;
-            padding-bottom: 12px;
-            border-bottom: 1px solid var(--border);
-        }
-
-        .panel-header h2 {
-            margin: 0;
-            font-size: 17px;
-            color: var(--navy);
-        }
-
-        /* Form Controls */
-        .form-grid {
-            display: grid;
-            gap: 14px;
-        }
-
-        .form-row-2 {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 12px;
-        }
-
-        @media (max-width: 560px) {
-            .form-row-2 {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        label {
-            display: block;
-            font-size: 12px;
-            font-weight: 600;
-            color: var(--navy);
-            margin-bottom: 5px;
-        }
-
-        input[type="text"],
-        input[type="password"],
-        input[type="date"],
-        select,
-        textarea {
-            width: 100%;
-            padding: 10px 12px;
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            font: inherit;
-            font-size: 14px;
-            color: var(--text);
-            background: #fff;
-        }
-
-        input:focus,
-        select:focus,
-        textarea:focus {
-            outline: none;
-            border-color: var(--blue);
-            box-shadow: 0 0 0 3px rgba(40, 120, 208, 0.12);
-        }
-
-        textarea {
-            resize: vertical;
-            line-height: 1.55;
-        }
-
-        /* Buttons */
-        .btn {
-            border: 1px solid transparent;
-            border-radius: 8px;
-            padding: 9px 14px;
-            font: 600 13px/1.2 system-ui, sans-serif;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            text-decoration: none;
-        }
-
-        .btn-primary {
-            background: var(--blue);
-            color: #fff;
-        }
-
-        .btn-primary:hover {
-            background: #1f65b3;
-        }
-
-        .btn-success {
-            background: var(--green);
-            color: #fff;
-        }
-
-        .btn-danger {
-            background: #fff5f5;
-            color: var(--red);
-            border-color: #feb2b2;
-        }
-
-        .btn-danger:hover {
-            background: #fed7d7;
-        }
-
-        .btn-outline {
-            background: #fff;
-            color: var(--navy);
-            border-color: var(--border);
-        }
-
-        .btn-outline:hover {
-            background: #f0f5fb;
-        }
-
-        .btn-ghost-light {
-            background: rgba(255, 255, 255, 0.12);
-            color: #fff;
-            border-color: rgba(255, 255, 255, 0.2);
-        }
-
-        .btn-ghost-light:hover {
-            background: rgba(255, 255, 255, 0.2);
-        }
-
-        .btn-sm {
-            padding: 6px 10px;
-            font-size: 12px;
-        }
-
-        /* Blog List */
-        .toolbar {
-            display: flex;
-            gap: 8px;
-            margin-bottom: 14px;
-        }
-
-        .blog-list {
-            display: grid;
-            gap: 10px;
-            max-height: 680px;
-            overflow-y: auto;
-        }
-
-        .blog-item {
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            padding: 13px 14px;
-            display: grid;
-            gap: 8px;
-            background: #fbfdff;
-        }
-
-        .blog-item.editing {
-            border-color: var(--blue);
-            background: #f0f7ff;
-        }
-
-        .blog-item-top {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            gap: 10px;
-        }
-
-        .blog-item-title {
-            margin: 0;
-            font-size: 15px;
-            font-weight: 700;
-            color: var(--navy);
-        }
-
-        .blog-meta {
-            font-size: 12px;
-            color: var(--muted);
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            align-items: center;
-        }
-
-        .pill {
-            display: inline-block;
-            padding: 2px 8px;
-            border-radius: 999px;
-            font-size: 11px;
-            font-weight: 700;
-            text-transform: uppercase;
-        }
-
-        .pill.published {
-            background: #def7ec;
-            color: #03543f;
-        }
-
-        .pill.draft {
-            background: #fef3c7;
-            color: #92400e;
-        }
-
-        .pill.cat {
-            background: #e1effe;
-            color: #1e429f;
-        }
-
-        .blog-actions {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 6px;
-            margin-top: 2px;
-        }
-
-        .status-banner {
-            padding: 10px 14px;
-            border-radius: 8px;
-            font-size: 13px;
-            margin-bottom: 14px;
-            display: none;
-        }
-
-        .status-banner.show {
-            display: block;
-        }
-
-        .status-banner.ok {
-            background: #def7ec;
-            color: #03543f;
-            border: 1px solid #84e1bc;
-        }
-
-        .status-banner.warn {
-            background: #fef3c7;
-            color: #92400e;
-            border: 1px solid #fcd34d;
-        }
-    </style>
+    <link rel="stylesheet" href="adminCSS.css">
 </head>
 
 <body>
@@ -368,7 +23,8 @@
                 </div>
                 <button type="submit" class="btn btn-primary" style="justify-content:center;">Unlock Admin
                     Panel</button>
-                <div id="loginError" style="color:var(--red);font-size:12px;display:none;">Incorrect passcode. Please try again.</div>
+                <div id="loginError" style="color:var(--red);font-size:12px;display:none;">Incorrect passcode. Please
+                    try again.</div>
             </div>
         </form>
     </div>
@@ -407,8 +63,9 @@
 
                     <div class="form-row-2">
                         <div>
-                            <label for="blogSlug">URL Slug</label>
-                            <input type="text" id="blogSlug" placeholder="auto-generated-from-title">
+                            <label for="blogCalculator">Linked Calculator ("Open Calculator" Button) *</label>
+                            <select id="blogCalculator" required></select>
+                            <div class="field-hint" id="selectedCalcPreview">Button link: calculators/emi.html</div>
                         </div>
                         <div>
                             <label for="blogCategory">Category</label>
@@ -418,6 +75,21 @@
                                 <option value="Investments">Investments</option>
                                 <option value="Tax">Tax</option>
                                 <option value="Personal Finance">Personal Finance</option>
+                                <option value="General">General</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row-2">
+                        <div>
+                            <label for="blogSlug">URL Slug</label>
+                            <input type="text" id="blogSlug" placeholder="auto-generated-from-title">
+                        </div>
+                        <div>
+                            <label for="blogStatus">Status</label>
+                            <select id="blogStatus">
+                                <option value="published">Published (Visible on Blog)</option>
+                                <option value="draft">Draft (Hidden from Public)</option>
                             </select>
                         </div>
                     </div>
@@ -431,14 +103,6 @@
                             <label for="blogDate">Publish Date</label>
                             <input type="date" id="blogDate" required>
                         </div>
-                    </div>
-
-                    <div>
-                        <label for="blogStatus">Status</label>
-                        <select id="blogStatus">
-                            <option value="published">Published (Visible on Blog)</option>
-                            <option value="draft">Draft (Hidden from Public)</option>
-                        </select>
                     </div>
 
                     <div>
@@ -470,7 +134,7 @@
                 </div>
 
                 <div class="toolbar">
-                    <input type="text" id="searchBlogsInput" placeholder="Search title or category...">
+                    <input type="text" id="searchBlogsInput" placeholder="Search title, calculator, or category...">
                     <select id="filterStatusSelect" style="max-width:140px;">
                         <option value="all">All Status</option>
                         <option value="published">Published</option>
@@ -483,314 +147,8 @@
         </div>
     </div>
 
-    <script>
-        // Change this passcode before deploying to production
-        const ADMIN_PASSCODE = "admin1234";
-        const STORAGE_KEY = "financecalc_blogs_v1";
-        const SESSION_KEY = "financecalc_admin_unlocked";
-
-        const loginView = document.getElementById("loginView");
-        const adminApp = document.getElementById("adminApp");
-        const loginForm = document.getElementById("loginForm");
-        const adminPassInput = document.getElementById("adminPassInput");
-        const loginError = document.getElementById("loginError");
-        const logoutBtn = document.getElementById("logoutBtn");
-
-        const blogForm = document.getElementById("blogForm");
-        const editorHeading = document.getElementById("editorHeading");
-        const blogIdInput = document.getElementById("blogId");
-        const blogTitleInput = document.getElementById("blogTitle");
-        const blogSlugInput = document.getElementById("blogSlug");
-        const blogCategoryInput = document.getElementById("blogCategory");
-        const blogAuthorInput = document.getElementById("blogAuthor");
-        const blogDateInput = document.getElementById("blogDate");
-        const blogStatusInput = document.getElementById("blogStatus");
-        const blogExcerptInput = document.getElementById("blogExcerpt");
-        const blogContentInput = document.getElementById("blogContent");
-        const saveBlogBtn = document.getElementById("saveBlogBtn");
-        const cancelEditBtn = document.getElementById("cancelEditBtn");
-        const newBlogBtn = document.getElementById("newBlogBtn");
-        const statusBanner = document.getElementById("statusBanner");
-
-        const blogListEl = document.getElementById("blogList");
-        const blogCountEl = document.getElementById("blogCount");
-        const searchBlogsInput = document.getElementById("searchBlogsInput");
-        const filterStatusSelect = document.getElementById("filterStatusSelect");
-        const exportJsonBtn = document.getElementById("exportJsonBtn");
-        const reloadJsonBtn = document.getElementById("reloadJsonBtn");
-
-        let blogs = [];
-        let editingId = null;
-
-        function showNotice(msg, type = "ok") {
-            statusBanner.textContent = msg;
-            statusBanner.className = `status-banner show ${type}`;
-            clearTimeout(showNotice._t);
-            showNotice._t = setTimeout(() => {
-                statusBanner.classList.remove("show");
-            }, 4500);
-        }
-
-        function slugify(text) {
-            return String(text || "")
-                .toLowerCase()
-                .trim()
-                .replace(/[^a-z0-9\s-]/g, "")
-                .replace(/\s+/g, "-")
-                .replace(/-+/g, "-");
-        }
-
-        function setTodayDate() {
-            blogDateInput.value = new Date().toISOString().slice(0, 10);
-        }
-
-        function resetEditor() {
-            editingId = null;
-            blogForm.reset();
-            blogIdInput.value = "";
-            blogAuthorInput.value = "FinanceCalc Editorial";
-            blogStatusInput.value = "published";
-            setTodayDate();
-            editorHeading.textContent = "Create New Blog";
-            saveBlogBtn.textContent = "Save & Publish Blog";
-            cancelEditBtn.hidden = true;
-            renderBlogList();
-        }
-
-        async function loadBlogs(forceServer = false) {
-            const cached = localStorage.getItem(STORAGE_KEY);
-            if (!forceServer && cached) {
-                try {
-                    blogs = JSON.parse(cached);
-                    renderBlogList();
-                    return;
-                } catch (e) { }
-            }
-
-            try {
-                const res = await fetch(`../data/blogs.json?t=${Date.now()}`);
-                if (res.ok) {
-                    blogs = await res.json();
-                    localStorage.setItem(STORAGE_KEY, JSON.stringify(blogs));
-                    if (forceServer) showNotice("Synced latest posts from data/blogs.json.");
-                }
-            } catch (err) {
-                blogs = [];
-            }
-            renderBlogList();
-        }
-
-        async function persistBlogs(actionLabel) {
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(blogs));
-
-            // Attempt automatic PHP save if hosted on Hostinger / PHP server
-            try {
-                const res = await fetch("save-blogs.php", {
-                    method: "POST",
-                    headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify({ passcode: ADMIN_PASSCODE, blogs }),
-                });
-                if (res.ok) {
-                    const data = await res.json();
-                    if (data.ok) {
-                        showNotice(`${actionLabel} & saved directly to data/blogs.json on server.`, "ok");
-                        return;
-                    }
-                }
-            } catch (e) {
-                // Static hosting fallback (GitHub Pages / local)
-            }
-
-            showNotice(
-                `${actionLabel} in browser storage. Click "Download blogs.json" to update data/blogs.json on GitHub.`,
-                "warn"
-            );
-        }
-
-        function renderBlogList() {
-            const q = searchBlogsInput.value.trim().toLowerCase();
-            const statusFilter = filterStatusSelect.value;
-
-            const filtered = blogs.filter((b) => {
-                const matchesStatus = statusFilter === "all" || b.status === statusFilter;
-                const matchesQuery =
-                    !q ||
-                    b.title.toLowerCase().includes(q) ||
-                    (b.category || "").toLowerCase().includes(q);
-                return matchesStatus && matchesQuery;
-            });
-
-            blogCountEl.textContent = String(filtered.length);
-
-            if (!filtered.length) {
-                blogListEl.innerHTML = `<p style="color:var(--muted);font-size:13px;margin:8px 0;">No blog posts match your filter.</p>`;
-                return;
-            }
-
-            blogListEl.innerHTML = filtered
-                .map(
-                    (blog) => `
-          <article class="blog-item ${editingId === blog.id ? "editing" : ""}">
-            <div class="blog-item-top">
-              <h3 class="blog-item-title">${escapeHtml(blog.title)}</h3>
-              <span class="pill ${blog.status === "published" ? "published" : "draft"}">${escapeHtml(blog.status)}</span>
-            </div>
-            <div class="blog-meta">
-              <span class="pill cat">${escapeHtml(blog.category || "General")}</span>
-              <span>${escapeHtml(blog.date || "")}</span>
-              <span>· ${escapeHtml(blog.author || "")}</span>
-            </div>
-            <div style="font-size:13px;color:var(--muted);">${escapeHtml(blog.excerpt || "")}</div>
-            <div class="blog-actions">
-              <button type="button" class="btn btn-outline btn-sm" data-action="edit" data-id="${blog.id}">Edit</button>
-              <button type="button" class="btn btn-outline btn-sm" data-action="toggle" data-id="${blog.id}">
-                ${blog.status === "published" ? "Move to Draft" : "Publish"}
-              </button>
-              <button type="button" class="btn btn-danger btn-sm" data-action="delete" data-id="${blog.id}">Delete</button>
-            </div>
-          </article>`
-                )
-                .join("");
-        }
-
-        function escapeHtml(str) {
-            return String(str || "")
-                .replace(/&/g, "&amp;")
-                .replace(/</g, "&lt;")
-                .replace(/>/g, "&gt;")
-                .replace(/"/g, "&quot;");
-        }
-
-        // Auto-generate slug while creating a new post
-        blogTitleInput.addEventListener("input", () => {
-            if (!editingId) {
-                blogSlugInput.value = slugify(blogTitleInput.value);
-            }
-        });
-
-        // Save (Create or Update)
-        blogForm.addEventListener("submit", async (e) => {
-            e.preventDefault();
-
-            const title = blogTitleInput.value.trim();
-            const slug = slugify(blogSlugInput.value || title);
-            const postObj = {
-                id: editingId || `blog-${Date.now()}`,
-                title,
-                slug,
-                category: blogCategoryInput.value,
-                author: blogAuthorInput.value.trim() || "FinanceCalc Editorial",
-                date: blogDateInput.value,
-                status: blogStatusInput.value,
-                excerpt: blogExcerptInput.value.trim(),
-                content: blogContentInput.value.trim(),
-            };
-
-            if (editingId) {
-                const idx = blogs.findIndex((b) => b.id === editingId);
-                if (idx !== -1) blogs[idx] = postObj;
-                await persistBlogs("Blog updated");
-            } else {
-                blogs.unshift(postObj);
-                await persistBlogs("New blog created");
-            }
-
-            resetEditor();
-        });
-
-        // Edit / Toggle Status / Delete actions
-        blogListEl.addEventListener("click", async (e) => {
-            const btn = e.target.closest("[data-action]");
-            if (!btn) return;
-
-            const id = btn.dataset.id;
-            const action = btn.dataset.action;
-            const idx = blogs.findIndex((b) => b.id === id);
-            if (idx === -1) return;
-
-            if (action === "edit") {
-                const b = blogs[idx];
-                editingId = b.id;
-                blogIdInput.value = b.id;
-                blogTitleInput.value = b.title;
-                blogSlugInput.value = b.slug || slugify(b.title);
-                blogCategoryInput.value = b.category || "Loans";
-                blogAuthorInput.value = b.author || "FinanceCalc Editorial";
-                blogDateInput.value = b.date || new Date().toISOString().slice(0, 10);
-                blogStatusInput.value = b.status || "published";
-                blogExcerptInput.value = b.excerpt || "";
-                blogContentInput.value = b.content || "";
-
-                editorHeading.textContent = "Edit Blog Post";
-                saveBlogBtn.textContent = "Update Blog";
-                cancelEditBtn.hidden = false;
-                renderBlogList();
-                window.scrollTo({ top: 0, behavior: "smooth" });
-            } else if (action === "toggle") {
-                blogs[idx].status = blogs[idx].status === "published" ? "draft" : "published";
-                await persistBlogs(`Post marked as ${blogs[idx].status}`);
-                renderBlogList();
-            } else if (action === "delete") {
-                const confirmed = confirm(`Delete "${blogs[idx].title}" permanently?`);
-                if (!confirmed) return;
-                blogs.splice(idx, 1);
-                if (editingId === id) resetEditor();
-                await persistBlogs("Blog deleted");
-                renderBlogList();
-            }
-        });
-
-        cancelEditBtn.addEventListener("click", resetEditor);
-        newBlogBtn.addEventListener("click", resetEditor);
-        searchBlogsInput.addEventListener("input", renderBlogList);
-        filterStatusSelect.addEventListener("change", renderBlogList);
-        reloadJsonBtn.addEventListener("click", () => loadBlogs(true));
-
-        // Export blogs.json for GitHub / static upload
-        exportJsonBtn.addEventListener("click", () => {
-            const jsonStr = JSON.stringify(blogs, null, 2);
-            const blob = new Blob([jsonStr], { type: "application/json;charset=utf-8;" });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement("a");
-            a.href = url;
-            a.download = "blogs.json";
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-            URL.revokeObjectURL(url);
-        });
-
-        // Passcode Authentication
-        function unlockApp() {
-            sessionStorage.setItem(SESSION_KEY, "1");
-            loginView.hidden = true;
-            adminApp.hidden = false;
-            setTodayDate();
-            loadBlogs(false);
-        }
-
-        loginForm.addEventListener("submit", (e) => {
-            e.preventDefault();
-            if (adminPassInput.value === ADMIN_PASSCODE) {
-                loginError.style.display = "none";
-                unlockApp();
-            } else {
-                loginError.style.display = "block";
-            }
-        });
-
-        logoutBtn.addEventListener("click", () => {
-            sessionStorage.removeItem(SESSION_KEY);
-            adminApp.hidden = true;
-            loginView.hidden = false;
-            adminPassInput.value = "";
-        });
-
-        if (sessionStorage.getItem(SESSION_KEY) === "1") {
-            unlockApp();
-        }
-    </script>
+    <script src="adminJS.js" defer></script>
 </body>
 
 </html>
-<!--  =============== ID-GEM : 10-12-27  ===============  -->
+<!--  =============== ID-GEM : 10-12-29  ===============  -->
