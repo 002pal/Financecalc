@@ -509,6 +509,11 @@ input {
     color: #f13131
 }
 
+.darkblue {
+    background: #eaf3ff;
+    color: #05089b
+}
+
 .note {
     text-align: center;
     color: #9aa7b3;
