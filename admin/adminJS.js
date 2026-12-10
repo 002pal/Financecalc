@@ -11,6 +11,7 @@ const CALCULATOR_OPTIONS = [
     { key: "fd", name: "FD Calculator", link: "calculators/fd.html", category: "Savings" },
     { key: "rd", name: "RD Calculator", link: "calculators/rd.html", category: "Savings" },
     { key: "ppf", name: "PPF Calculator", link: "calculators/ppf.html", category: "Savings" },
+    { key: "epf", name: "EPF Calculator", link: "calculators/epf.html", category: "Savings" },
     { key: "sip", name: "SIP Calculator", link: "calculators/sip.html", category: "Investments" },
     { key: "compound-interest", name: "Compound Interest Calculator", link: "calculators/compound-interest.html", category: "Investments" },
     { key: "income-tax", name: "Income Tax Calculator", link: "calculators/income-tax.html", category: "Tax" },
