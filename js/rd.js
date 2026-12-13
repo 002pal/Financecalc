@@ -609,3 +609,25 @@ document.addEventListener("DOMContentLoaded", () => {
     recalculate();
 });
 //  =============== ID-GEM : 04-12-07 ===============
+
+//  =============== ID-GEM : 13-12-31 ===============
+async function loadDynamicBankRates(fallbackRates) {
+  let rates = fallbackRates;
+  try {
+    const res = await fetch(`../data/bank-rates.json?t=${Date.now()}`);
+    if (res.ok) {
+      const serverData = await res.json();
+      if (Array.isArray(serverData) && serverData.length) rates = serverData;
+    }
+  } catch (e) {}
+
+  const localRaw = localStorage.getItem("financecalc_bank_rates_v1");
+  if (localRaw) {
+    try {
+      const localData = JSON.parse(localRaw);
+      if (Array.isArray(localData) && localData.length) rates = localData;
+    } catch (e) {}
+  }
+  return rates;
+}
+//  =============== ID-GEM : 13-12-31 ===============
