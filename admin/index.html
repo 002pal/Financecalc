@@ -33,15 +33,28 @@
     <div id="adminApp" hidden>
         <header class="topbar">
             <div class="topbar-brand">
-                <span>₹ FinanceCalc — Blog Admin</span>
+                <span>₹ FinanceCalc — Admin</span>
+                <!--  =============== ID-GEM : 13-12-31  ===============  -->
+                <div class="nav-tabs" role="tablist">
+                  <button type="button" class="nav-tab active" data-tab="blogs">Blog Manager</button>
+                  <button type="button" class="nav-tab" data-tab="rates">Bank FD &amp; RD Rates</button>
+                </div>
             </div>
-            <div class="topbar-actions">
+            <div class="topbar-actions" id="blogTopActions">
                 <a class="btn btn-ghost-light" href="../blog.html" target="_blank">View Public Blog ↗</a>
                 <button type="button" class="btn btn-success" id="exportJsonBtn">Download blogs.json ↓</button>
                 <button type="button" class="btn btn-ghost-light" id="logoutBtn">Lock</button>
             </div>
+            <div class="topbar-actions" id="ratesTopActions" hidden>
+                <a class="btn btn-ghost-light" href="../calculators/fd.html" target="_blank">Open FD Calc ↗</a>
+                <a class="btn btn-ghost-light" href="../calculators/rd.html" target="_blank">Open RD Calc ↗</a>
+                <button type="button" class="btn btn-success" id="exportRatesJsonBtn">Download bank-rates.json ↓</button>
+                <button type="button" class="btn btn-ghost-light" id="logoutBtnRates">Lock</button>
+            </div>
+            <!--  =============== ID-GEM : 13-12-31  ===============  -->
         </header>
 
+        <!-- ==================== TAB 1: BLOG MANAGER ==================== -->
         <div class="admin-container">
             <!-- Left: Create / Edit Blog Form -->
             <section class="panel">
@@ -141,9 +154,93 @@
                         <option value="draft">Drafts</option>
                     </select>
                 </div>
-
                 <div class="blog-list" id="blogList"></div>
             </section>
+
+                <!--  =============== ID-GEM : 13-12-31  ===============  -->
+                <!-- ==================== TAB 2: BANK FD & RD RATES MANAGER ==================== -->
+    <div class="rates-container" id="ratesTabView" hidden>
+      <!-- Left Sidebar: Banks List -->
+      <aside class="panel">
+        <div class="panel-header">
+          <h2>Banks (<span id="bankCount">0</span>)</h2>
+          <button type="button" class="btn btn-primary btn-sm" id="addBankBtn">+ Add Bank</button>
+        </div>
+        <div class="bank-sidebar-list" id="bankSidebarList"></div>
+        <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border);display:flex;gap:8px;">
+          <button type="button" class="btn btn-outline btn-sm" id="syncRatesServerBtn" style="width:100%;justify-content:center;">Sync from Server</button>
+        </div>
+      </aside>
+
+      <!-- Right Main Editor: Selected Bank's FD & RD General / Senior Rates -->
+      <section class="panel">
+        <div class="panel-header">
+          <h2 id="bankEditorHeading">Edit Bank FD &amp; RD Rates</h2>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-danger btn-sm" id="deleteBankBtn">Delete Bank</button>
+            <button type="button" class="btn btn-primary" id="saveBankRatesBtn">Save &amp; Publish Rates</button>
+          </div>
+        </div>
+
+        <div id="ratesStatusBanner" class="status-banner"></div>
+
+        <div id="bankEditorBody" class="form-grid">
+          <div class="form-row-2">
+            <div>
+              <label for="bankNameInput">Bank Name *</label>
+              <input type="text" id="bankNameInput" placeholder="e.g. State Bank of India (SBI)">
+            </div>
+            <div>
+              <label for="bankNoteInput">Effective Note / Subtitle</label>
+              <input type="text" id="bankNoteInput" placeholder="e.g. Retail deposits < ₹3 Cr · Effective Dec 2026">
+            </div>
+          </div>
+
+          <!-- FD Slabs Table -->
+          <div class="slab-section">
+            <div class="slab-section-head">
+              <h3>Fixed Deposit (FD) Interest Rates</h3>
+              <button type="button" class="btn btn-outline btn-sm" data-add-slab="fd">+ Add FD Tenure Slab</button>
+            </div>
+            <div class="table-scroll">
+              <table class="rate-table">
+                <thead>
+                  <tr>
+                    <th>Tenure Slab Label</th>
+                    <th>General (p.a. %)</th>
+                    <th>Senior Citizen (p.a. %)</th>
+                    <th>Preset Years</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody id="fdSlabsBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- RD Slabs Table -->
+          <div class="slab-section">
+            <div class="slab-section-head">
+              <h3>Recurring Deposit (RD) Interest Rates</h3>
+              <button type="button" class="btn btn-outline btn-sm" data-add-slab="rd">+ Add RD Tenure Slab</button>
+            </div>
+            <div class="table-scroll">
+              <table class="rate-table">
+                <thead>
+                  <tr>
+                    <th>Tenure Slab Label</th>
+                    <th>General (p.a. %)</th>
+                    <th>Senior Citizen (p.a. %)</th>
+                    <th>Preset Years</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody id="rdSlabsBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+          <!--  =============== ID-GEM : 13-12-31  ===============  -->
         </div>
     </div>
 
