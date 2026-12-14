@@ -1,40 +1,44 @@
-//  =============== ID-GEM : 03-12-04  =============== 
-// Core PPF Annual Compounding Schedule Engine
-function calculatePpfSchedule({ yearlyInvestment, annualRate, years }) {
-    const deposit = Math.max(0, Math.min(150000, Number(yearlyInvestment) || 0));
-    const rate = Math.max(0, Number(annualRate) || 0) / 100;
-    const tenureYears = Math.max(1, Math.min(50, Math.round(Number(years) || 15)));
-    const graphMaxLabel = document.getElementById("graphMaxLabel");
+//  =============== ID-GEM : 14-12-33  ===============
+function calculatePpfSchedule(monthlyInvestment, tenureYears, annualRatePercent) {
+    const safeMonthly = Math.max(0, Math.min(12500, Number(monthlyInvestment) || 0));
+    const years = Math.max(15, Math.min(50, Math.round(Number(tenureYears) || 15)));
+    const annualRate = Math.max(0, Number(annualRatePercent) || 0) / 100;
+    const monthlyRate = annualRate / 12;
 
     let balance = 0;
-    let totalInvested = 0;
-    let totalInterest = 0;
+    let cumulativeInvested = 0;
+    let cumulativeInterest = 0;
     const schedule = [];
 
-    for (let year = 1; year <= tenureYears; year++) {
+    for (let year = 1; year <= years; year++) {
         const openingBalance = balance;
-        totalInvested += deposit;
+        let yearlyDeposit = 0;
+        let yearlyInterest = 0;
 
-        // Annual compounding on opening balance + yearly contribution
-        const interestEarned = (openingBalance + deposit) * rate;
-        const closingBalance = openingBalance + deposit + interestEarned;
+        for (let month = 1; month <= 12; month++) {
+            balance += safeMonthly;
+            yearlyDeposit += safeMonthly;
+            yearlyInterest += balance * monthlyRate;
+        }
 
-        totalInterest += interestEarned;
-        balance = closingBalance;
+        balance += yearlyInterest;
+        cumulativeInvested += yearlyDeposit;
+        cumulativeInterest += yearlyInterest;
 
         schedule.push({
             year,
             openingBalance,
-            deposit,
-            interestEarned,
-            closingBalance,
-            cumulativeInvested: totalInvested,
+            monthlyDeposit: safeMonthly,
+            deposit: yearlyDeposit,
+            interestEarned: yearlyInterest,
+            closingBalance: balance,
+            cumulativeInvested,
         });
     }
 
     return {
-        invested: totalInvested,
-        interest: totalInterest,
+        invested: cumulativeInvested,
+        interest: cumulativeInterest,
         maturity: balance,
         schedule,
     };
@@ -56,8 +60,8 @@ document.addEventListener("DOMContentLoaded", () => {
     const parseAmount = (str) => Number(String(str).replace(/[^0-9]/g, "")) || 0;
 
     // Inputs & Sliders
-    const yearlyInput = document.getElementById("yearlyInvestment");
-    const yearlyRange = document.getElementById("yearlyInvestmentRange");
+    const monthlyInput = document.getElementById("monthlyInvestment");
+    const monthlyRange = document.getElementById("monthlyInvestmentRange");
     const rateInput = document.getElementById("ppfRate");
     const rateRange = document.getElementById("ppfRateRange");
     const tenureInput = document.getElementById("ppfTenure");
@@ -92,6 +96,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const balanceLine = document.getElementById("balanceLine");
     const investedLine = document.getElementById("investedLine");
     const interestLine = document.getElementById("interestLine");
+    const graphMaxLabel = document.getElementById("graphMaxLabel");
     const graphEndLabel = document.getElementById("graphEndLabel");
 
     const scheduleBody = document.getElementById("scheduleBody");
@@ -127,8 +132,7 @@ document.addEventListener("DOMContentLoaded", () => {
         barPrincipalVal.textContent = formatINR(invested);
         barInterestVal.textContent = formatINR(interest);
 
-        //  =============== ID-GEM : 04-12-05  =============== 
-        // 3. Update Combined Yearly Graph with X (Time) and Y (Amount) bounds
+        // 3. Combined Yearly Graph
         const plotLeft = 26;
         const plotRight = 254;
         const plotTop = 10;
@@ -169,8 +173,7 @@ document.addEventListener("DOMContentLoaded", () => {
         interestLine.setAttribute("points", intPts.join(" "));
 
         if (graphMaxLabel) graphMaxLabel.textContent = `Peak: ${formatINR(maxVal)}`;
-        graphEndLabel.textContent = `Year ${schedule.length} (Time)`;
-        //  =============== ID-GEM : 04-12-05  =============== 
+        if (graphEndLabel) graphEndLabel.textContent = `Year ${schedule.length} (Time)`;
     }
 
     function renderSchedule(schedule) {
@@ -189,16 +192,11 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     function recalculate() {
-        const yearlyInvestment = Math.min(150000, parseAmount(yearlyInput.value));
-        const annualRate = parseFloat(rateInput.value) || 0;
-        const years = Math.max(1, Math.min(50, parseInt(tenureInput.value, 10) || 15));
+        const monthly = Math.min(12500, Math.max(0, parseAmount(monthlyInput.value)));
+        const years = Math.max(15, Math.min(50, parseInt(tenureInput.value, 10) || 15));
+        const rate = Math.max(0, parseFloat(rateInput.value) || 0);
 
-        const result = calculatePpfSchedule({
-            yearlyInvestment,
-            annualRate,
-            years,
-        });
-
+        const result = calculatePpfSchedule(monthly, years, rate);
         currentSchedule = result.schedule;
 
         maturityValueEl.textContent = formatINR(result.maturity);
@@ -211,24 +209,23 @@ document.addEventListener("DOMContentLoaded", () => {
         renderSchedule(result.schedule);
     }
 
-    // Yearly Investment with Indian Comma Formatting & ₹1,50,000 Annual Cap
-    yearlyInput.addEventListener("input", () => {
-        const val = Math.min(150000, parseAmount(yearlyInput.value));
-        yearlyInput.value = val > 0 ? formatCommas(val) : "";
-        yearlyRange.value = Math.max(500, val);
+    // Monthly Investment with Indian Comma Formatting & ₹12,500/mo Cap
+    monthlyInput.addEventListener("input", () => {
+        const val = Math.min(12500, parseAmount(monthlyInput.value));
+        monthlyInput.value = val > 0 ? formatCommas(val) : "";
+        monthlyRange.value = Math.min(12500, Math.max(500, val));
         recalculate();
     });
 
-    yearlyInput.addEventListener("blur", () => {
-        const val = Math.max(500, Math.min(150000, parseAmount(yearlyInput.value)));
-        yearlyInput.value = formatCommas(val);
-        yearlyRange.value = val;
+    monthlyInput.addEventListener("blur", () => {
+        const val = Math.min(12500, Math.max(500, parseAmount(monthlyInput.value)));
+        monthlyInput.value = formatCommas(val);
+        monthlyRange.value = val;
         recalculate();
     });
 
-    yearlyRange.addEventListener("input", () => {
-        const val = Number(yearlyRange.value);
-        yearlyInput.value = formatCommas(val);
+    monthlyRange.addEventListener("input", () => {
+        monthlyInput.value = formatCommas(Number(monthlyRange.value));
         recalculate();
     });
 
@@ -261,8 +258,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // Reset Button
     resetBtn.addEventListener("click", () => {
-        yearlyInput.value = "1,50,000";
-        yearlyRange.value = "150000";
+        monthlyInput.value = "12,500";
+        monthlyRange.value = "12500";
         rateInput.value = "7.1";
         rateRange.value = "7.1";
         tenureInput.value = "15";
@@ -298,4 +295,4 @@ document.addEventListener("DOMContentLoaded", () => {
 
     recalculate();
 });
-//  =============== ID-GEM : 03-12-04  =============== 
+//  =============== ID-GEM : 14-12-33  ===============
