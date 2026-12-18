@@ -24,7 +24,7 @@ Please be advised that the website name **[FinanceCalc]** and the domain name **
 ## Contact
 
 For official inquiries regarding this domain or project name, please contact:
-* **Owner:** [Animesh Pal]
+* **Owner:** [Animesh Pal] [Kpyrotic]
 * **Email:** [invalid7770@gmail.com]
 
 ---
